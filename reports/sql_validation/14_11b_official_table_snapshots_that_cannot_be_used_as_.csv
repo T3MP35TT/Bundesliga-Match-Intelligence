@@ -1,0 +1,2 @@
+league_shortcut,season_start_year,official_data_status,team_rows,explanation
+bl2,2010,SOURCE_UNUSABLE_ALL_ZERO,18,SOURCE_UNUSABLE_ALL_ZERO: OpenLigaDB returned a team table whose standings statistics are all zero. Official comparison is unavailable; the original response is retained in data/raw.

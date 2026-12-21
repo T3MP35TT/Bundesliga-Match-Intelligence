@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "measured_at_utc": "2026-12-18T12:08:36.436890+00:00",
+  "before_ms": 37.218,
+  "after_ms": 35.222,
+  "difference_before_minus_after_ms": 1.9960000000000022,
+  "relative_change_percent": 5.362996399591601,
+  "indexes_restored": true,
+  "markdown_report": "reports\\performance_benchmark.md",
+  "error": null
+}

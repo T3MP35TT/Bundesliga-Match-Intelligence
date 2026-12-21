@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "description": "Curated external official profile snapshots. These are separate from OpenLigaDB event data.",
+    "season": 2026,
+    "league": "bl1"
+  },
+  "profiles": {
+    "niclas füllkrug": {
+      "display_name": "Niclas Füllkrug",
+      "team_name": "SV Werder Bremen",
+      "shirt_number": 10,
+      "position": "Striker",
+      "nationality": "Germany",
+      "date_of_birth": "09 Feb 1993",
+      "age": 33,
+      "height_cm": 189,
+      "weight_kg": 84,
+      "season_label": "2026/27",
+      "captured_on": "2026-12-18",
+      "source_name": "Official Bundesliga player profile",
+      "source_url": "https://www.bundesliga.com/en/player/niclas-fullkrug",
+      "stats": {
+        "goals": 11,
+        "assists": 1,
+        "penalties": 3,
+        "penalties_scored": 3,
+        "shots_on_goal": 47,
+        "woodwork": 1,
+        "tackles_won": 145,
+        "aerial_duels_won": 59,
+        "fouls": 26,
+        "yellow_cards": 2,
+        "appearances": 13,
+        "sprints": 172,
+        "intensive_runs": 826,
+        "distance_km": 136.1,
+        "top_speed_kmh": 30.98,
+        "crosses": 4
+      }
+    }
+  }
+}

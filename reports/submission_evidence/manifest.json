@@ -1,0 +1,89 @@
+{
+  "created_at": "2026-12-18T12:08:40.947885+00:00",
+  "exports": [
+    {
+      "file": "etl_run_log.csv",
+      "rows": 36,
+      "columns": [
+        "run_id",
+        "pipeline_step",
+        "started_at",
+        "finished_at",
+        "status",
+        "rows_extracted",
+        "rows_loaded",
+        "watermark",
+        "error_message"
+      ]
+    },
+    {
+      "file": "dq_results.csv",
+      "rows": 201,
+      "columns": [
+        "check_id",
+        "run_id",
+        "rule_name",
+        "table_name",
+        "severity",
+        "passed",
+        "failed_rows",
+        "checked_at",
+        "details"
+      ]
+    },
+    {
+      "file": "dq_results_with_run.csv",
+      "rows": 201,
+      "columns": [
+        "check_id",
+        "run_id",
+        "rule_name",
+        "table_name",
+        "severity",
+        "passed",
+        "failed_rows",
+        "checked_at",
+        "details",
+        "pipeline_step",
+        "started_at",
+        "finished_at",
+        "run_status"
+      ]
+    },
+    {
+      "file": "official_table_exceptions.csv",
+      "rows": 18,
+      "columns": [
+        "league_shortcut",
+        "season_start_year",
+        "team_id",
+        "official_points",
+        "computed_points",
+        "points_diff",
+        "official_rank",
+        "computed_rank",
+        "official_matches",
+        "official_goals_for",
+        "official_goals_against",
+        "official_wins",
+        "official_draws",
+        "official_losses",
+        "exception_reason",
+        "validated_at",
+        "official_data_status"
+      ]
+    },
+    {
+      "file": "model_evaluation.csv",
+      "rows": 18,
+      "columns": [
+        "evaluation_id",
+        "split_name",
+        "metric_name",
+        "metric_value",
+        "sample_size",
+        "calculated_at"
+      ]
+    }
+  ]
+}

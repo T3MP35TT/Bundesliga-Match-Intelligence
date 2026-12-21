@@ -1,0 +1,243 @@
+{
+  "status": "PASS",
+  "navigation_contract": {
+    "uses_controlled_sidebar_navigation": true,
+    "has_exactly_five_navigation_items": true,
+    "executes_selected_section": true,
+    "removes_automatic_multipage_navigation": true,
+    "uses_no_invalid_hash_icon": true,
+    "has_four_grouped_sections": true,
+    "does_not_use_reserved_pages_folder": true,
+    "passed": true
+  },
+  "navigation_items": [
+    "\ud83c\udfe0  Overview",
+    "\ud83c\udfc6  League Explorer",
+    "\ud83c\udfaf  Predictions & Scenarios",
+    "\u26bd  Players",
+    "\ud83d\udcca  Research Workbench"
+  ],
+  "runtime_navigation_button_count": 5,
+  "original_analysis_modules_tested": 13,
+  "section_pages_tested": 4,
+  "entrypoint_tested": true,
+  "scripts_tested": 18,
+  "checks": [
+    {
+      "page": "app.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 2,
+        "sliders": 0,
+        "buttons": 5
+      }
+    },
+    {
+      "page": "sections\\league_explorer.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 17,
+        "sliders": 1,
+        "buttons": 23
+      }
+    },
+    {
+      "page": "sections\\players_matches.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 4,
+        "sliders": 1,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "sections\\predictions_scenarios.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 8,
+        "sliders": 1,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "sections\\research_workbench.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 1,
+        "sliders": 0,
+        "buttons": 1
+      }
+    },
+    {
+      "page": "analysis_pages\\10_Club_Directory.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 2,
+        "sliders": 0,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "analysis_pages\\11_Player_Statistics.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 4,
+        "sliders": 1,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "analysis_pages\\12_SQL_Lab.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 1,
+        "sliders": 0,
+        "buttons": 1
+      }
+    },
+    {
+      "page": "analysis_pages\\13_Matchday_Fixtures.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 5,
+        "sliders": 0,
+        "buttons": 9
+      }
+    },
+    {
+      "page": "analysis_pages\\1_Executive_Overview.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 2,
+        "sliders": 0,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "analysis_pages\\2_Time_Machine_Table.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 2,
+        "sliders": 1,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "analysis_pages\\3_Team_Profile.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 3,
+        "sliders": 0,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "analysis_pages\\4_Match_Predictor.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 3,
+        "sliders": 1,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "analysis_pages\\5_Title_Race.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 2,
+        "sliders": 0,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "analysis_pages\\6_Home_Advantage_Lab.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 3,
+        "sliders": 0,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "analysis_pages\\7_Model_Report_Card.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 0,
+        "sliders": 0,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "analysis_pages\\8_Data_Health.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 0,
+        "sliders": 0,
+        "buttons": 0
+      }
+    },
+    {
+      "page": "analysis_pages\\9_Historical_Match_Explorer.py",
+      "passed": true,
+      "exceptions": [],
+      "database_errors": [],
+      "visible_errors": [],
+      "widgets_rendered": {
+        "selectboxes": 5,
+        "sliders": 0,
+        "buttons": 14
+      }
+    }
+  ]
+}

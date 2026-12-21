@@ -1,0 +1,75 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+reports/pipeline_latest.json
+reports/model_config.json
+reports/charts/*
+!reports/charts/.gitkeep
+reports/tables/*
+!reports/tables/.gitkeep
+reports/insights/*
+!reports/insights/.gitkeep
+*.log
+.DS_Store
+
+# Temporary deployment bundle staging
+payload/
+INSTALL_FINAL.ps1
+Bundesliga_Match_Intelligence_Complete_Corrected.zip
+_complete_corrected_payload/
+images/players/*.png
+images/players/*.jpg
+images/players/*.jpeg
+images/players/*.webp
+images/players/manifest.json
+images/players/roster_cache.json
+images/players/daily_progress.json
+images/players/api_request_usage.json
+images/players/unmatched_players.csv
+images/players/*.tmp
+
+images/players/profile_search_cache.json
+images/players/squad_cache.json
+
+# Local secrets and database files
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.db
+*.sqlite
+*.sqlite3
+
+# Installer archives and local backups
+/backups/
+/*.zip
+
+# Downloaded player images and runtime cache
+images/players/*
+!images/players/.gitkeep
+
+# Temporary development and patch files
+/_portrait_lookup_check.py
+/GOAL_EVENT_AUDIT_PATCH_README.md
+/README_INSERT.txt
+/README_INSTALL.txt
+/README.txt
+/README_TEST_FIXES.md
+
+# Generated detailed goal-event audit extracts
+/reports/data_quality/*
+!/reports/data_quality/goal_event_quality_report.md
+!/reports/data_quality/goal_event_quality_summary.txt
+!/reports/data_quality/goal_event_api_recovery_summary.txt
+!/reports/data_quality/goal_event_audit_summary.txt
+/reports/data_quality/*.zip

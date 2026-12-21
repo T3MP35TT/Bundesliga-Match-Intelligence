@@ -1,0 +1,10 @@
+{
+  "raw_season_files": 32,
+  "matches_metadata_updated": 9792,
+  "match_result_rows_upserted": 19584,
+  "groups_upserted": 1088,
+  "result_types_upserted": 5,
+  "competition_season_rows_upserted": 32,
+  "goal_comments_updated": 27983,
+  "invalid_raw_matches_skipped": 0
+}

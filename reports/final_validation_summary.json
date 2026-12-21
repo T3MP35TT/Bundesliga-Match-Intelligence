@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "checks": {
+    "pipeline_and_model": true,
+    "all_required_latest_season_simulations_10k": true,
+    "sql_exercises_01_to_17_executed": true,
+    "streamlit_pages_rendered": true,
+    "query_18_explain_analyze_measured": true,
+    "database_backed_insights_report_created": true,
+    "no_error_level_data_quality_failures": true
+  },
+  "model_metrics": {
+    "train": {
+      "sample_size": 5508,
+      "brier_score": 0.6205111088868123,
+      "baseline_brier_score": 0.6467695499620543,
+      "multiclass_log_loss": 1.0336955577870952,
+      "accuracy": 0.4758533042846768,
+      "elo_favourite_win_share": 0.4758533042846768,
+      "predicted_draw_rate": 0.0,
+      "actual_draw_rate": 0.26379811183732754,
+      "mean_predicted_draw_probability": 0.2638028503416283,
+      "draw_probability_gap": 4.73850430077194e-06
+    },
+    "test": {
+      "sample_size": 4284,
+      "brier_score": 0.6153141262391579,
+      "baseline_brier_score": 0.6508662799690468,
+      "multiclass_log_loss": 1.0270855733464002,
+      "accuracy": 0.48179271708683474,
+      "elo_favourite_win_share": 0.48179271708683474,
+      "predicted_draw_rate": 0.0,
+      "actual_draw_rate": 0.25443510737628383,
+      "mean_predicted_draw_probability": 0.251792803325378,
+      "draw_probability_gap": -0.0026423040509058193
+    },
+    "training_matches": 5508,
+    "test_matches": 4284
+  },
+  "simulation_coverage": {
+    "bl1_2025": {
+      "status": "COMPLETE",
+      "matchdays": 35,
+      "teams_per_snapshot": 18,
+      "simulations_per_snapshot": 10000,
+      "rows_written": 630
+    },
+    "bl2_2025": {
+      "status": "COMPLETE",
+      "matchdays": 35,
+      "teams_per_snapshot": 18,
+      "simulations_per_snapshot": 10000,
+      "rows_written": 630
+    }
+  },
+  "sql_statements_executed": 20,
+  "dashboard_pages_tested": 13,
+  "insights_report": "reports\\insights_report.md",
+  "warehouse_counts": null,
+  "performance": {
+    "before_ms": 37.218,
+    "after_ms": 35.222,
+    "relative_change_percent": 5.362996399591601
+  },
+  "source_data_warnings": [
+    {
+      "rule_name": "goal_running_score_missing",
+      "table_name": "fact_goal",
+      "severity": "WARN",
+      "passed": false,
+      "failed_rows": 1,
+      "details": "1 of 27983 goal rows lack a complete running score (0.00%); 0 score values were reconstructed only where scoring_team_id made it deterministic."
+    },
+    {
+      "rule_name": "goal_score_sequence_invalid",
+      "table_name": "fact_goal",
+      "severity": "WARN",
+      "passed": false,
+      "failed_rows": 1092,
+      "details": "1092 matches have count-reconciled goal events but an invalid chronological running-score sequence; these matches have incomplete or invalid event sequences (unknown minutes, missing running scores or non-monotonic score progression) and are excluded from sequence-dependent comeback and late-goal analysis."
+    },
+    {
+      "rule_name": "goal_minute_missing",
+      "table_name": "fact_goal",
+      "severity": "WARN",
+      "passed": false,
+      "failed_rows": 3361,
+      "details": "3361 of 27983 goal rows have no source minute (12.01%). Preserved as NULL."
+    },
+    {
+      "rule_name": "goal_scorer_missing",
+      "table_name": "fact_goal",
+      "severity": "WARN",
+      "passed": false,
+      "failed_rows": 3407,
+      "details": "3407 of 27983 goal rows lack a usable scorer identity (12.18%). Raw source values were retained."
+    },
+    {
+      "rule_name": "official_table_source_unusable",
+      "table_name": "table_validation",
+      "severity": "WARN",
+      "passed": false,
+      "failed_rows": 1,
+      "details": "1 rows failed"
+    },
+    {
+      "rule_name": "match_goal_count_reconciliation",
+      "table_name": "fact_goal",
+      "severity": "WARN",
+      "passed": false,
+      "failed_rows": 368,
+      "details": "368 matches mismatch; too_few_goal_events=264; too_many_goal_events=104. Provider event records retained without fabrication."
+    }
+  ],
+  "model_simulation_warnings": [],
+  "notes": [
+    "OpenLigaDB source gaps are disclosed and preserved; the pipeline does not invent missing goals, minutes or scorers.",
+    "PASS means the live project pipeline, SQL exercises, Streamlit page renders and measured EXPLAIN benchmark all completed in this local environment.",
+    "Simulation coverage is explicitly scoped to the latest loaded season in each league; older selected seasons can be simulated with the documented CLI."
+  ]
+}

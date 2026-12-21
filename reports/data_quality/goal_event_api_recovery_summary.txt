@@ -1,0 +1,21 @@
+OPENLIGADB MISSING GOAL EVENT RECOVERY
+=============================================
+Local missing-event matches checked: 152
+Matches with goal events returned by API: 0
+Events returned by API: 0
+
+ENDPOINT REQUEST COUNTS
+season_endpoint_checkpoint_hits: 5
+matchday_endpoint_checkpoint_hits: 36
+match_id_endpoint_checkpoint_hits: 63
+match_id_endpoint: 89
+
+RESULTS
+NO_GOAL_EVENTS_RETURNED_BY_ANY_ENDPOINT: 152
+
+The original data/raw season files were not modified.
+PostgreSQL was not modified.
+Recovered API responses are staged separately for review.
+Candidate payload: D:\Bundesliga_Match_Intelligence\data\processed\goal_event_recovery\api_recovery\recovered_match_candidates.json
+Result CSV: D:\Bundesliga_Match_Intelligence\reports\data_quality\goal_event_api_recovery_results.csv
+Event CSV: D:\Bundesliga_Match_Intelligence\reports\data_quality\goal_event_api_recovery_events.csv

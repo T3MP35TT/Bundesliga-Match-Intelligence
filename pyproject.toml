@@ -1,0 +1,15 @@
+[project]
+name = "bundesliga-match-intelligence"
+version = "1.0.0"
+description = "End-to-end Bundesliga data engineering and sports analytics capstone"
+requires-python = ">=3.11,<3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["regression"]
+addopts = "-q"
+markers = ["integration: requires a running PostgreSQL Docker service"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

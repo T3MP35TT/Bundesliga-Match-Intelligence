@@ -1,0 +1,27 @@
+{
+  "status": "SUCCESS",
+  "league": "bl1",
+  "season_start_year": 2026,
+  "season_label": "2026/27",
+  "fixtures_loaded": 306,
+  "clubs_loaded": 18,
+  "completed_scored_matches": 118,
+  "max_matchday": 34,
+  "official_table_rows": 18,
+  "available_team_rows": 18,
+  "goal_getter_rows": 175,
+  "database_load_counts": {
+    "dim_league": 1,
+    "dim_team": 18,
+    "dim_venue": 19,
+    "fact_match": 306,
+    "fact_goal": 411,
+    "fact_match_result": 236,
+    "ref_available_group": 34,
+    "ref_result_type": 0,
+    "ref_competition_season": 1,
+    "table_validation": 18
+  },
+  "refreshed_at_utc": "2026-12-19T09:05:11.796253+00:00",
+  "note": "Only this league-season and its reference rows were upserted. Elo, model predictions and simulations were not rerun."
+}

@@ -2,42 +2,42 @@
   "status": "PASS",
   "read_only_statements_executed": 20,
   "expected_warehouse_counts": {
-    "team_season_rows": 576,
-    "season_rows": 32,
-    "team_match_rows": 19584,
-    "test_prediction_rows": 4284,
-    "elo_rows": 19584
+    "team_season_rows": 594,
+    "season_rows": 33,
+    "team_match_rows": 19820,
+    "test_prediction_rows": 4402,
+    "elo_rows": 19820
   },
   "checks": [
     {
       "name": "final_table_team_season_coverage",
       "passed": true,
-      "detail": "Query returned 576 rows; mart_team_season has 576."
+      "detail": "Query returned 594 rows; mart_team_season has 594."
     },
     {
       "name": "season_outcome_rates_coverage",
       "passed": true,
-      "detail": "Query returned 32 rows; 32 complete league-seasons exist."
+      "detail": "Query returned 33 rows; 33 complete league-seasons exist."
     },
     {
       "name": "season_goal_averages_coverage",
       "passed": true,
-      "detail": "Query returned 32 rows; expected 32."
+      "detail": "Query returned 33 rows; expected 33."
     },
     {
       "name": "rolling_form_covers_each_team_match",
       "passed": true,
-      "detail": "Query returned 19584 rows; fact_team_match has 19584."
+      "detail": "Query returned 19820 rows; fact_team_match has 19820."
     },
     {
       "name": "historical_elo_top_ten",
       "passed": true,
-      "detail": "Query returned 10 rows from 19584 Elo records."
+      "detail": "Query returned 10 rows from 19820 Elo records."
     },
     {
       "name": "test_favourite_query_sample_size",
       "passed": true,
-      "detail": "Query rows=1; test predictions=4284."
+      "detail": "Query rows=1; test predictions=4402."
     },
     {
       "name": "goal_event_reconciliation_summary",
@@ -50,7 +50,7 @@
       "statement": 1,
       "section": "01",
       "title": "Rebuild every final league table (3/1/0) and identify champions.",
-      "rows": 576,
+      "rows": 594,
       "columns": [
         "league_shortcut",
         "season_start_year",
@@ -66,14 +66,14 @@
         "final_rank",
         "champion"
       ],
-      "seconds": 0.0297,
+      "seconds": 0.053,
       "csv": "reports\\sql_validation\\01_01_rebuild_every_final_league_table_3_1_0_and_ident.csv"
     },
     {
       "statement": 2,
       "section": "02",
       "title": "Home win, draw and away win percentages by season.",
-      "rows": 32,
+      "rows": 33,
       "columns": [
         "league_shortcut",
         "season_start_year",
@@ -82,7 +82,7 @@
         "draw_pct",
         "away_win_pct"
       ],
-      "seconds": 0.0064,
+      "seconds": 0.0077,
       "csv": "reports\\sql_validation\\02_02_home_win_draw_and_away_win_percentages_by_season.csv"
     },
     {
@@ -97,14 +97,14 @@
         "matches",
         "home_win_pct"
       ],
-      "seconds": 0.0051,
+      "seconds": 0.0054,
       "csv": "reports\\sql_validation\\03_03_2020_21_home_advantage_versus_adjacent_seasons_n.csv"
     },
     {
       "statement": 4,
       "section": "04a",
       "title": "Goals per match by season.",
-      "rows": 32,
+      "rows": 33,
       "columns": [
         "league_shortcut",
         "season_start_year",
@@ -112,7 +112,7 @@
         "total_goals",
         "goals_per_match"
       ],
-      "seconds": 0.0063,
+      "seconds": 0.0062,
       "csv": "reports\\sql_validation\\04_04a_goals_per_match_by_season.csv"
     },
     {
@@ -124,7 +124,7 @@
         "minute_bucket",
         "goals"
       ],
-      "seconds": 0.0132,
+      "seconds": 0.021,
       "csv": "reports\\sql_validation\\05_04b_goals_by_15_minute_bucket_recorded_added_time_mi.csv"
     },
     {
@@ -138,7 +138,7 @@
         "matches_with_half_leader",
         "probability_leading_team_wins"
       ],
-      "seconds": 0.0108,
+      "seconds": 0.0103,
       "csv": "reports\\sql_validation\\06_05_teams_that_trailed_at_halftime_but_won_probabili.csv"
     },
     {
@@ -157,14 +157,14 @@
         "winner_goals",
         "loser_goals"
       ],
-      "seconds": 0.1606,
+      "seconds": 0.1403,
       "csv": "reports\\sql_validation\\07_06_biggest_two_goal_comeback.csv"
     },
     {
       "statement": 8,
       "section": "07",
       "title": "Recorded goals after minute 85 that changed the lead state.",
-      "rows": 1134,
+      "rows": 1153,
       "columns": [
         "goal_id",
         "match_id",
@@ -178,6 +178,7 @@
         "is_overtime",
         "scoring_team_id",
         "score_is_reconstructed",
+        "event_comment",
         "home_team_id",
         "away_team_id",
         "league_shortcut",
@@ -190,14 +191,14 @@
         "before_state",
         "after_state"
       ],
-      "seconds": 0.1009,
+      "seconds": 0.0955,
       "csv": "reports\\sql_validation\\08_07_recorded_goals_after_minute_85_that_changed_the_.csv"
     },
     {
       "statement": 9,
       "section": "08",
       "title": "Top 10 scorers per season and penalty share.",
-      "rows": 320,
+      "rows": 330,
       "columns": [
         "league_shortcut",
         "season_start_year",
@@ -208,21 +209,21 @@
         "penalty_share",
         "scorer_rank"
       ],
-      "seconds": 0.101,
+      "seconds": 0.1081,
       "csv": "reports\\sql_validation\\09_08_top_10_scorers_per_season_and_penalty_share.csv"
     },
     {
       "statement": 10,
       "section": "09a",
       "title": "Average attendance by stadium.",
-      "rows": 212,
+      "rows": 218,
       "columns": [
         "city",
         "stadium",
         "matches",
         "avg_attendance"
       ],
-      "seconds": 0.0059,
+      "seconds": 0.0083,
       "csv": "reports\\sql_validation\\10_09a_average_attendance_by_stadium.csv"
     },
     {
@@ -233,7 +234,7 @@
       "columns": [
         "attendance_home_points_corr"
       ],
-      "seconds": 0.0044,
+      "seconds": 0.0043,
       "csv": "reports\\sql_validation\\11_09b_correlation_between_attendance_and_home_points_n.csv"
     },
     {
@@ -248,7 +249,7 @@
         "goals",
         "matches"
       ],
-      "seconds": 0.0063,
+      "seconds": 0.0068,
       "csv": "reports\\sql_validation\\12_10_matchday_with_the_most_goals_in_the_historical_d.csv"
     },
     {
@@ -275,7 +276,7 @@
         "validated_at",
         "official_data_status"
       ],
-      "seconds": 0.0049,
+      "seconds": 0.0084,
       "csv": "reports\\sql_validation\\13_11_official_versus_computed_table_exceptions_only_v.csv"
     },
     {
@@ -290,7 +291,7 @@
         "team_rows",
         "explanation"
       ],
-      "seconds": 0.0027,
+      "seconds": 0.0026,
       "csv": "reports\\sql_validation\\14_11b_official_table_snapshots_that_cannot_be_used_as_.csv"
     },
     {
@@ -307,7 +308,7 @@
         "mismatch_pct",
         "reconciliation_pct"
       ],
-      "seconds": 0.0182,
+      "seconds": 0.0171,
       "csv": "reports\\sql_validation\\15_12_goal_event_reconciliation_percentage_and_mismatc.csv"
     },
     {
@@ -322,14 +323,14 @@
         "streak_end",
         "unbeaten_matches"
       ],
-      "seconds": 0.0363,
+      "seconds": 0.0359,
       "csv": "reports\\sql_validation\\16_13_longest_unbeaten_streak_per_team_across_seasons_.csv"
     },
     {
       "statement": 17,
       "section": "14",
       "title": "Rolling last-five-match points for every team.",
-      "rows": 19584,
+      "rows": 19820,
       "columns": [
         "team_id",
         "league_shortcut",
@@ -340,14 +341,14 @@
         "points",
         "points_last_5"
       ],
-      "seconds": 0.1788,
+      "seconds": 0.1443,
       "csv": "reports\\sql_validation\\17_14_rolling_last_five_match_points_for_every_team.csv"
     },
     {
       "statement": 18,
       "section": "15",
       "title": "Promoted teams: compare first-season Bundesliga points with their final 2. Bundesliga Elo before promotion.",
-      "rows": 32,
+      "rows": 35,
       "columns": [
         "team_id",
         "team_name",
@@ -355,7 +356,7 @@
         "first_season_points",
         "pre_promotion_elo"
       ],
-      "seconds": 0.0343,
+      "seconds": 0.0395,
       "csv": "reports\\sql_validation\\18_15_promoted_teams_compare_first_season_bundesliga_p.csv"
     },
     {
@@ -371,7 +372,7 @@
         "league_shortcut",
         "season_start_year"
       ],
-      "seconds": 0.0188,
+      "seconds": 0.0192,
       "csv": "reports\\sql_validation\\19_16_ten_highest_elo_ratings_ever_reached_with_match_.csv"
     },
     {
@@ -384,7 +385,7 @@
         "matches_evaluated",
         "draws"
       ],
-      "seconds": 0.021,
+      "seconds": 0.019,
       "csv": "reports\\sql_validation\\20_17_share_of_test_season_matches_in_which_the_elo_fa.csv"
     }
   ]

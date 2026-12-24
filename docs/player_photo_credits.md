@@ -1,14 +1,14 @@
-# Player portrait sources and licences
+# Player portrait sources and attribution
 
-The player profile initially supports four exact OpenLigaDB display-name aliases observed in the 2025/26 Bundesliga scorer list. These photographs are an independent Wikimedia Commons enrichment; OpenLigaDB does not provide the portraits.
+The Player Statistics pages use locally stored player portraits from API-Football / API-Sports. The collector stores each image under `images/players/` and records the API player ID, image URL, provider, and verified project player/team/league/season aliases in `images/players/manifest.json`.
 
-| OpenLigaDB display name | Matched player | Image author / credit | Licence | Source |
-|---|---|---|---|---|
-| `H. Kane` | Harry Kane | Werner100359 (cropped by DvTor8303) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Bayern_M%C3%BCnchen_(2025-01-06_Testspiel)_16_(cropped).jpg |
-| `D. Undav` | Deniz Undav | Jeollo (VfB-exklusiv.de) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Deniz_undav.jpg |
-| `P. Schick` | Patrik Schick | Dave Berghoff | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Patrik_Schick,_2024.jpg |
-| `S. Guirassy` | Serhou Guirassy | Fédération Guinéenne Football | Public Domain Mark | https://commons.wikimedia.org/wiki/File:Serhou_Guirassy_2024_2_(cropped).jpg |
+The all-season collector covers the player directory represented by non-own-goal scorers and the project goalkeeper/captain reference files for both `bl1` and `bl2`, seasons 2010/11 through 2025/26. A portrait is linked to a project player only when the API profile name matches and API-Football's career team history confirms the club and season. Unmatched or ambiguous records remain without a portrait; the collector does not guess.
 
-The UI displays the source page and licence beside each matched portrait. Exact, case-insensitive alias matching is intentional: no fuzzy matching is performed. Players without a verified entry display a neutral “No verified portrait is mapped” message. Add new players only after verifying both identity and the Commons file's licence on its source page.
+API-Football may not have a profile or usable portrait for every player. The collector therefore reports unresolved entries in `images/players/unmatched_players_all_seasons.csv` rather than substituting an unrelated image. Existing image files are retained during collection.
 
-The image links are served by Wikimedia Commons thumbnails at render time; this feature does not download or store copies, call OpenLigaDB, alter PostgreSQL, or require a schema migration.
+API-Football player images are provider content, not automatically public-domain or Creative Commons assets. Review the provider's current documentation and terms before redistributing images outside this educational project:
+
+- API documentation: https://www.api-football.com/documentation-v3
+- Provider terms: https://www.api-football.com/terms
+
+The dashboard reads local files and the manifest; it does not download portraits while rendering a page.

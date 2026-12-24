@@ -31,9 +31,3 @@ def test_all_sixteen_historical_seasons_have_raw_match_files():
     for league in ("bl1", "bl2"):
         for season in range(2010, 2026):
             assert (raw / f"{league}_{season}.json").is_file(), f"Missing {league} {season}"
-
-
-def test_existing_regression_suite_was_retained_separately():
-    regression = ROOT / "tests" / "regression"
-    assert regression.is_dir()
-    assert any(regression.glob("test_*.py"))

@@ -182,7 +182,7 @@ if require_database():
                     ORDER BY m.kickoff_utc,g.minute NULLS LAST,g.goal_id""",
                     params,
                 )
-                # Portraits come only from the local API-Football image cache.
+                # Prefer a local API-Football portrait, then use an exact curated Wikimedia alias.
                 external_profile = find_external_player_profile(selected_name, league, int(season))
                 team_row = teams.loc[teams.team_id.eq(selected_team)] if selected_team is not None and not teams.empty else pd.DataFrame()
                 if not team_row.empty and pd.notna(team_row.iloc[0].team_name):
@@ -192,7 +192,7 @@ if require_database():
                 photo = find_downloaded_player_photo(selected_name, expected_team=team_title)
                 display_name = (external_profile or {}).get("display_name") or (photo["full_name"] if photo else selected_name)
                 team_icon = _safe_https(team_row.iloc[0].icon_url) if not team_row.empty else None
-                portrait = photo.get("image_data_uri") if photo else None
+                portrait = (photo.get("image_data_uri") or photo.get("image_url")) if photo else None
                 if portrait:
                     portrait_html = f'<img src="{html.escape(portrait, quote=True)}" alt="{html.escape(display_name, quote=True)}">'
                 else:
@@ -221,11 +221,11 @@ if require_database():
                     st.markdown(
                         f'<div class="bmi-player-photo-credit">Photo: {html.escape(photo["credit"])} · {html.escape(photo["license"])} · '
                         f'<a href="{html.escape(photo["source_url"], quote=True)}" target="_blank">source</a> · '
-                        f'<a href="{html.escape(photo["license_url"], quote=True)}" target="_blank">provider terms</a></div>',
+                        f'<a href="{html.escape(photo["license_url"], quote=True)}" target="_blank">licence details</a></div>',
                         unsafe_allow_html=True,
                     )
                 else:
-                    st.caption("No local API-Football portrait is saved for this player yet. The Docker image collector downloads up to 100 player images per UTC day into the project images/players folder. It resumes automatically on the next day. No alternate image source is substituted.")
+                    st.caption("No verified local or curated Wikimedia portrait is mapped for this player. Player statistics and event profiles remain available without a portrait.")
                 if external_profile:
                     bio_fields = [
                         ("Nationality", external_profile.get("nationality")),

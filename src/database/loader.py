@@ -52,6 +52,52 @@ def classify_points_exception(official: dict, computed: dict | None) -> str:
             "but points differ. Check a documented points deduction, official-table adjustment or source correction.")
 
 
+def _delete_reloadable_goal_events(conn, match_ids: list[int]) -> int:
+    """Replace OpenLigaDB goals without deleting audited API recovery events.
+
+    The recovery import creates a restrictive FK from
+    ``audit_api_football_goal_recovery_import.goal_id`` to ``fact_goal.goal_id``.
+    Keep those audit-linked rows intact when a season is reloaded from raw JSON;
+    delete only source rows that the parser will replace. The audit table is
+    optional so an untouched/older database keeps the original loader behavior.
+
+    Returns the number of audited recovery rows preserved for these matches.
+    """
+    if not match_ids:
+        return 0
+
+    has_recovery_audit = bool(conn.execute(text(
+        "SELECT to_regclass('public.audit_api_football_goal_recovery_import') IS NOT NULL"
+    )).scalar_one())
+
+    if not has_recovery_audit:
+        conn.execute(
+            text("DELETE FROM public.fact_goal WHERE match_id = ANY(:ids)"),
+            {"ids": match_ids},
+        )
+        return 0
+
+    preserved_count = int(conn.execute(text("""
+        SELECT COUNT(*)
+        FROM public.fact_goal AS goal
+        JOIN public.audit_api_football_goal_recovery_import AS recovery
+          ON recovery.goal_id = goal.goal_id
+        WHERE goal.match_id = ANY(:ids)
+    """), {"ids": match_ids}).scalar_one() or 0)
+
+    conn.execute(text("""
+        DELETE FROM public.fact_goal AS goal
+        WHERE goal.match_id = ANY(:ids)
+          AND NOT EXISTS (
+              SELECT 1
+              FROM public.audit_api_football_goal_recovery_import AS recovery
+              WHERE recovery.goal_id = goal.goal_id
+          )
+    """), {"ids": match_ids})
+
+    return preserved_count
+
+
 def load_season(engine, parsed: dict[str, list[dict]], league: str, season: int, official_rows: list[dict] | None = None) -> dict[str, int]:
     """Load a season. Goal events for changed matches are replaced atomically."""
     from sqlalchemy import MetaData, Table
@@ -63,6 +109,7 @@ def load_season(engine, parsed: dict[str, list[dict]], league: str, season: int,
     ]
     tables = {name: Table(name, metadata, autoload_with=engine) for name in table_names}
     counts = {name: 0 for name in table_names}
+    counts["fact_goal_recovery_preserved"] = 0
     with engine.begin() as conn:
         league_row = {"league_shortcut": league, "league_name": LEAGUES[league]["name"], "tier": LEAGUES[league]["tier"]}
         counts["dim_league"] += _upsert(conn, tables["dim_league"], [league_row], ["league_shortcut"])
@@ -101,21 +148,50 @@ def load_season(engine, parsed: dict[str, list[dict]], league: str, season: int,
             ["league_shortcut", "season_start_year"],
         )
         match_ids = [row["match_id"] for row in parsed["matches"]]
-        if match_ids:
-            conn.execute(text("DELETE FROM fact_goal WHERE match_id = ANY(:ids)"), {"ids": match_ids})
-        counts["fact_goal"] += _upsert(conn, tables["fact_goal"], parsed["goals"], ["goal_id"])
+        preserved_recovery_goals = _delete_reloadable_goal_events(conn, match_ids)
+        counts["fact_goal_recovery_preserved"] += preserved_recovery_goals
+        # Count both freshly reloaded OpenLigaDB rows and retained, audited API
+        # recovery rows so the ETL load summary reflects the final fact set.
+        counts["fact_goal"] += (
+            _upsert(conn, tables["fact_goal"], parsed["goals"], ["goal_id"])
+            + preserved_recovery_goals
+        )
         if official_rows is not None:
             # Replace this league-season snapshot transactionally so removed/corrected teams
             # do not survive as stale validation rows after a source correction.
             conn.execute(text("DELETE FROM table_validation WHERE league_shortcut=:league AND season_start_year=:season"),
                          {"league": league, "season": season})
             # Official rows are reconciled after the fact_match records are loaded.
+            # The dashboard-facing fact_team_match view is backed by a materialized
+            # two-row relation refreshed once after the full batch. During this season
+            # load, calculate the current reconciliation directly from fact_match so
+            # no stale materialized rows can influence official-table comparison.
             computed = conn.execute(text("""
+                WITH team_rows AS (
+                    SELECT home_team_id AS team_id, home_goals_ft AS gf, away_goals_ft AS ga,
+                           CASE WHEN home_goals_ft>away_goals_ft THEN 3
+                                WHEN home_goals_ft=away_goals_ft THEN 1 ELSE 0 END AS points,
+                           CASE WHEN home_goals_ft>away_goals_ft THEN 'W'
+                                WHEN home_goals_ft=away_goals_ft THEN 'D' ELSE 'L' END AS result
+                    FROM fact_match
+                    WHERE league_shortcut=:league AND season_start_year=:season AND is_finished
+                      AND home_goals_ft IS NOT NULL AND away_goals_ft IS NOT NULL
+                    UNION ALL
+                    SELECT away_team_id AS team_id, away_goals_ft AS gf, home_goals_ft AS ga,
+                           CASE WHEN away_goals_ft>home_goals_ft THEN 3
+                                WHEN away_goals_ft=home_goals_ft THEN 1 ELSE 0 END AS points,
+                           CASE WHEN away_goals_ft>home_goals_ft THEN 'W'
+                                WHEN away_goals_ft=home_goals_ft THEN 'D' ELSE 'L' END AS result
+                    FROM fact_match
+                    WHERE league_shortcut=:league AND season_start_year=:season AND is_finished
+                      AND home_goals_ft IS NOT NULL AND away_goals_ft IS NOT NULL
+                )
                 SELECT team_id, SUM(points)::int AS computed_points, COUNT(*)::int AS computed_matches,
-                       COUNT(*) FILTER (WHERE result='W')::int AS wins, COUNT(*) FILTER (WHERE result='D')::int AS draws, COUNT(*) FILTER (WHERE result='L')::int AS losses,
-                       SUM(goals_for)::int AS gf, SUM(goals_against)::int AS ga
-                FROM fact_team_match WHERE league_shortcut=:league AND season_start_year=:season
-                GROUP BY team_id
+                       COUNT(*) FILTER (WHERE result='W')::int AS wins,
+                       COUNT(*) FILTER (WHERE result='D')::int AS draws,
+                       COUNT(*) FILTER (WHERE result='L')::int AS losses,
+                       SUM(gf)::int AS gf, SUM(ga)::int AS ga
+                FROM team_rows GROUP BY team_id
             """), {"league": league, "season": season}).mappings().all()
             computed_map = {r["team_id"]: r for r in computed}
             validation_rows = []

@@ -12,6 +12,8 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+from app_pages.player_photos import find_player_photo
+
 
 def project_root() -> Path:
     return Path(__file__).resolve().parents[1]
@@ -157,8 +159,27 @@ def find_downloaded_player_photo(
                 matches.append(record)
 
     unique = {str(item.get("player_id")): item for item in matches}
-    if len(unique) != 1:
+    if len(unique) > 1:
         return None
+
+    if not unique:
+        # Fallback only to previously curated, exact Wikimedia aliases, and only
+        # when the selected club matches the known club for that portrait.
+        wikimedia = find_player_photo(wanted_name)
+        if not wikimedia or team_key(wanted_team) != team_key(wikimedia.get("team_name")):
+            return None
+        return {
+            "player_id": "",
+            "full_name": wikimedia["full_name"],
+            "team_name": wikimedia["team_name"],
+            "image_url": wikimedia["image_url"],
+            "credit": wikimedia["credit"],
+            "license": wikimedia["license"],
+            "source_url": wikimedia["source_url"],
+            "license_url": wikimedia["license_url"],
+            "provider": "Wikimedia Commons",
+        }
+
     record = next(iter(unique.values()))
 
     relative = Path(str(record.get("file") or ""))

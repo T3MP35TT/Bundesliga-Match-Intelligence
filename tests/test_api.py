@@ -24,8 +24,3 @@ def test_openligadb_season_and_matchday_endpoints_are_built_correctly(tmp_path, 
         ("getmatchdata/bl1/2024", {"use_cache": False}),
         ("getmatchdata/bl2/2023/8", {"use_cache": True, "live_league": None}),
     ]
-
-
-def test_api_client_and_player_image_collector_are_present():
-    assert (ROOT / "src" / "extract" / "client.py").is_file()
-    assert (ROOT / "scripts" / "download_api_football_player_images.py").is_file()

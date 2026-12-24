@@ -1,6 +1,9 @@
 name: Daily current Bundesliga player photos
 
 on:
+  push:
+    branches:
+      - cloud-deploy
   schedule:
     # Daily at 02:15 UTC (07:45 India time).
     - cron: "15 2 * * *"
@@ -15,6 +18,7 @@ concurrency:
 
 jobs:
   sync-current-players:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

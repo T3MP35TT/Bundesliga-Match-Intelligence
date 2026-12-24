@@ -1,46 +1,41 @@
+"""Deployment contract checks for the current local and hosted project layout."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_cloud_portrait_schema_and_neon_storage_sync_are_present():
-    schema = (ROOT / "sql" / "05_player_portraits.sql").read_text(encoding="utf-8").lower()
-    sync = (ROOT / "scripts" / "sync_player_images_neon.py").read_text(encoding="utf-8")
-    assert "create table if not exists player_portrait" in schema
-    assert "create table if not exists player_portrait_alias" in schema
-    assert "_state/" in sync
-    assert "players/" in sync
-    assert "NEON_DATABASE_URL" in sync
-    assert "NEON_STORAGE_WRITE_ENDPOINT" in sync
-    assert 'addressing_style": "path"' in sync
-
-
-def test_cloud_portrait_display_is_opt_in_and_uses_neon_read_credential():
-    source = (ROOT / "app_pages" / "cloud_player_photos.py").read_text(encoding="utf-8")
-    assert 'ENABLE_API_FOOTBALL_IMAGE_DISPLAY' in source
-    assert 'NEON_STORAGE_READ_ACCESS_KEY_ID' in source
-    assert 'NEON_STORAGE_READ_SECRET_ACCESS_KEY' in source
-    assert 'get_object(' in source
-    assert 'st.cache_data' in source
-
-
-def test_cloud_dashboard_uses_shared_engine_and_etl_write_guard():
-    common = (ROOT / "app_pages" / "common.py").read_text(encoding="utf-8")
-    pipeline = (ROOT / "src" / "pipeline.py").read_text(encoding="utf-8")
-    assert "from src.database.connection import get_engine" in common
-    assert 'if APP_MODE == "cloud":' in pipeline
-    assert "hosted cloud application is read-only" in pipeline
-
-
-def test_daily_photo_workflow_is_manual_and_scheduled_with_neon_storage():
-    workflow = (ROOT / ".github" / "workflows" / "daily-player-photos.yml").read_text(encoding="utf-8")
-    assert "schedule:" in workflow
-    assert "workflow_dispatch:" in workflow
-    assert "NEON_STORAGE_WRITE_ACCESS_KEY_ID" in workflow
-    assert "python scripts/sync_player_images_neon.py" in workflow
-    assert "R2_" not in workflow
-
-
-def test_cloud_compose_does_not_define_a_permanent_image_collector():
+def test_compose_defines_postgres_and_streamlit_dashboard():
     compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
-    assert "player-image-collector:" not in compose
+    assert "  db:" in compose
+    assert "  dashboard:" in compose
+    assert "pgdata:/var/lib/postgresql/data" in compose
+    assert "condition: service_healthy" in compose
+    assert '"5432:5432"' in compose or "${POSTGRES_PORT:-5432}:5432" in compose
+
+
+def test_dashboard_entrypoint_and_container_definition_exist():
+    assert (ROOT / "app.py").is_file()
+    dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8").lower()
+    assert "streamlit" in dockerfile
+    assert "app.py" in dockerfile
+
+
+def test_local_and_hosted_deployment_profiles_are_documented():
+    guide = (ROOT / "docs" / "architecture_and_deployment.md").read_text(encoding="utf-8")
+    for phrase in ("Local:", "Cloud:", "Neon", "dashboard_reader", "APP_MODE=cloud"):
+        assert phrase.casefold() in guide.casefold()
+
+
+def test_environment_template_and_secret_exclusions_are_present():
+    assert (ROOT / ".env.example").is_file()
+    gitignore = (ROOT / ".gitignore").read_text(encoding="utf-8").lower()
+    assert ".env" in gitignore
+    assert "!.env.example" in gitignore or "!.env.example" in gitignore.replace(" ", "")
+
+
+def test_optional_player_image_worker_has_a_real_entrypoint():
+    compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+    worker = ROOT / "scripts" / "daily_player_image_worker.py"
+    assert "player-image-collector:" in compose
+    assert "scripts/daily_player_image_worker.py" in compose
+    assert worker.is_file()

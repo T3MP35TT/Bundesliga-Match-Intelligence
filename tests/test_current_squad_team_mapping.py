@@ -24,7 +24,7 @@ def _normalise(value: object) -> str:
 
 def _team_key(value: object) -> str:
     tokens = _normalise(value).split()
-    while tokens and tokens[0] in {"1", "fc", "fsv", "sv", "sc", "tsg", "vfl", "vfb"}:
+    while tokens and tokens[0] in {"1", "fc", "fsv", "sv", "sc", "dsc", "tsg", "vfl", "vfb"}:
         tokens.pop(0)
     tokens = [token for token in tokens if not token.isdigit()]
     return " ".join(tokens).replace("munchen", "munich").replace("koln", "cologne")

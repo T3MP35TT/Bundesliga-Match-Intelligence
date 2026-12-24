@@ -25,7 +25,10 @@ def test_sql_lab_blocks_writes_and_multiple_statements():
 
 def test_sql_lab_page_and_analysis_queries_exist():
     page = ROOT / "analysis_pages" / "12_SQL_Lab.py"
-    queries = ROOT / "docs" / "SQL_Analysis_Queries.sql"
+    queries = ROOT / "sql" / "03_analysis_queries.sql"
     assert page.is_file()
     assert queries.is_file()
+    query_source = queries.read_text(encoding="utf-8")
+    assert "All 18 required analytical tasks" in query_source
+    assert "-- 18." in query_source
     assert "validate_read_only_query" in (ROOT / "scripts" / "sql_lab_runtime.py").read_text(encoding="utf-8")

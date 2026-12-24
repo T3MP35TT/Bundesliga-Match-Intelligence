@@ -13,7 +13,6 @@ from pathlib import Path
 from typing import Any
 
 from app_pages.player_photos import find_player_photo
-from src.config import APP_MODE
 
 
 def project_root() -> Path:
@@ -42,7 +41,7 @@ def normalise(value: object) -> str:
 
 def team_key(value: object) -> str:
     tokens = normalise(value).split()
-    while tokens and tokens[0] in {"1", "fc", "fsv", "sv", "sc", "tsg", "vfl", "vfb"}:
+    while tokens and tokens[0] in {"1", "fc", "fsv", "sv", "sc", "dsc", "tsg", "vfl", "vfb"}:
         tokens.pop(0)
     tokens = [token for token in tokens if not token.isdigit()]
     text = " ".join(tokens)
@@ -129,30 +128,6 @@ def find_downloaded_player_photo(
     wanted_name = str(player_name or "").strip()
     wanted_team = str(expected_team or "").strip()
     if not wanted_name or not wanted_team:
-        return None
-
-    if APP_MODE == "cloud":
-        # Cloud portraits are looked up in Neon and fetched from private R2.
-        # Fall back only to exact, curated Wikimedia aliases when no cloud photo
-        # is available or API-Football display has not been explicitly enabled.
-        from app_pages.cloud_player_photos import find_cloud_player_photo
-
-        cloud_photo = find_cloud_player_photo(wanted_name, wanted_team)
-        if cloud_photo:
-            return cloud_photo
-        wikimedia = find_player_photo(wanted_name)
-        if wikimedia and team_key(wanted_team) == team_key(wikimedia.get("team_name")):
-            return {
-                "player_id": "",
-                "full_name": wikimedia["full_name"],
-                "team_name": wikimedia["team_name"],
-                "image_url": wikimedia["image_url"],
-                "credit": wikimedia["credit"],
-                "license": wikimedia["license"],
-                "source_url": wikimedia["source_url"],
-                "license_url": wikimedia["license_url"],
-                "provider": "Wikimedia Commons",
-            }
         return None
 
     manifest = read_manifest()

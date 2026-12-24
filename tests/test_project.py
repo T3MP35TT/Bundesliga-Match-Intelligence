@@ -17,11 +17,15 @@ def test_database_schema_contains_core_fact_and_dimension_tables():
 
 def test_required_technical_documentation_exists():
     for relative in (
-        "docs/architecture.md",
-        "docs/er_diagram.md",
-        "docs/data_dictionary.md",
-        "docs/SQL_Analysis_Queries.md",
         "README.md",
+        "docs/architecture_and_deployment.md",
+        "docs/data_model_and_sql.md",
+        "docs/data_dictionary.md",
+        "docs/requirements_traceability.md",
+        "docs/data_pipeline.md",
+        "docs/data_quality_and_limitations.md",
+        "docs/submission_evidence.md",
+        "sql/03_analysis_queries.sql",
     ):
         assert (ROOT / relative).is_file(), f"Missing documentation: {relative}"
 

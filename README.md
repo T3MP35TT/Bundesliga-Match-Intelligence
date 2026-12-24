@@ -137,9 +137,9 @@ The primary historical source is [OpenLigaDB](https://api.openligadb.de/). The e
 - The required historical range is start years 2010 through 2025, giving 32 league-season combinations.
 - Raw provider responses are retained so that transformations and database loads can be repeated without repeatedly calling the API.
 
-The API client uses request spacing, caching, retry/backoff and request logging. The Streamlit dashboard reads from the database; it does not call OpenLigaDB directly. The raw JSON bundle is kept separate from Git source history; where it is not already present in `data/raw/`, restore it before an offline rebuild.
+The API client uses request spacing, caching, retry/backoff and request logging. The Streamlit dashboard reads from the database; it does not call OpenLigaDB directly. **The historical raw JSON inputs are included in this repository under `data/raw/` on the `cloud-deploy` branch.** The folder contains 32 match-response files (two leagues × 16 seasons), 32 official-table snapshots and `collection_manifest.json`. A normal clone of this branch therefore includes the raw inputs needed for an offline rebuild; no separate raw-data ZIP is required.
 
-Player portraits and some current-squad enrichment use a separate, optional API-Football workflow. That enrichment is not the source of the historical match dataset and should not be interpreted as a complete historical player-appearance dataset.
+Player profile enrichment and portraits are separate from the historical match-data pipeline. API-Football / API-Sports is used for optional player-profile and current-squad enrichment and for the automated portrait collector. Wikimedia Commons is queried through its public MediaWiki API to find candidate portraits and retrieve image metadata, author and licence information. Wikimedia candidates are reviewed before being curated; search results are not automatically approved or downloaded as project portraits. API-Football images remain subject to the provider's terms and the project's display/redistribution controls. Neither provider is the source of the historical match dataset, and this enrichment must not be interpreted as a complete historical player-appearance database. See [Player data and attribution](docs/player_data_and_attribution.md) for identity-matching rules, image handling, storage and credits.
 
 ## 6. Data pipeline
 
@@ -176,14 +176,14 @@ python -m src.pipeline --mode incremental
 python -m src.pipeline --models-only --simulations 10000 --seed 42
 ```
 
-`--from-raw` is the reproducible, no-network path. If the raw files have not been restored after cloning, first obtain the project raw-data bundle and run:
+`--from-raw` is the reproducible, no-network path. The `cloud-deploy` branch includes the required historical inputs in `data/raw/`, so after cloning, audit them directly and run the offline pipeline; there is no separate raw-data archive to download or restore:
 
 ```powershell
-python scripts/restore_raw_data.py .\Bundesliga_Match_Intelligence_Raw_Data.zip
 python scripts/audit_raw_data.py
+python -m src.pipeline --mode full --from-raw --simulations 10000 --seed 42
 ```
 
-Use API-backed modes only when new or changed provider data is required. The pipeline does not invent missing provider fields.
+The raw folder contains the 32 league-season match responses, 32 corresponding official-table snapshots and a collection manifest. If these files are absent after cloning, confirm that you cloned `cloud-deploy` and that the checkout is complete before using an API-backed extraction mode. Use API-backed modes only when new or changed provider data is required. The pipeline does not invent missing provider fields.
 
 ## 7. Analytical warehouse
 
@@ -202,7 +202,7 @@ The PostgreSQL warehouse separates descriptive entities from measurable events a
 
 The `fact_team_match` analytical relation provides one row per team per fixture. It supports team-perspective SQL analysis such as form, home/away splits and window-function exercises.
 
-Schema, indexes and analytical queries are maintained under [`sql/`](sql/). The entity relationships are documented in [`docs/data_model_and_sql.md`](docs/data_model_and_sql.md), and field definitions are in [`docs/data_model_and_sql.md`](docs/data_model_and_sql.md).
+Schema, indexes and analytical queries are maintained under [`sql/`](sql/). The entity relationships are documented in [`docs/data_model_and_sql.md`](docs/data_model_and_sql.md), and field definitions are in [`docs/data_dictionary.md`](docs/data_dictionary.md).
 
 ## 8. Modelling and simulation
 
@@ -419,7 +419,7 @@ Bundesliga-Match-Intelligence/
 | [`docs/architecture_and_deployment.md`](docs/architecture_and_deployment.md) | System architecture and component responsibilities |
 | [`docs/data_pipeline.md`](docs/data_pipeline.md) | ETL process and data movement |
 | [`docs/data_model_and_sql.md`](docs/data_model_and_sql.md) | Relational warehouse relationships |
-| [`docs/data_model_and_sql.md`](docs/data_model_and_sql.md) | Table and column definitions |
+| [`docs/data_dictionary.md`](docs/data_dictionary.md) | Table and column definitions |
 | [`docs/data_pipeline.md`](docs/data_pipeline.md) | Pipeline modes, source data and warehouse model |
 | [`docs/requirements_traceability.md`](docs/requirements_traceability.md) | Mapping of project requirements to implementation evidence |
 | [`docs/testing_and_validation.md`](docs/testing_and_validation.md) | Test strategy and validation notes |

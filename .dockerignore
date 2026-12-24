@@ -1,20 +1,44 @@
+# Environment files and secrets
 .env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+**/secrets.toml
+.streamlit/secrets.toml
+
+# Database exports and backups
+**/*.dump
+**/*.backup
+**/*.sql.gz
+
+# Local Python environments and caches
 .venv/
 venv/
 __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.git/
-.gitignore
-backups/
-data/raw/
-data/processed/
-reports/*
-!reports/**/.gitkeep
 *.pyc
 *.pyo
 *.log
+
+# Git and development configuration
+.git/
+.gitignore
+.github/
+.devcontainer/
+
+# Local raw data and temporary storage
+backups/
+data/raw/
+data/processed/
+
+# Reports are generated locally
+reports/*
+!reports/**/.gitkeep
+
+# Locally collected player images and caches
 images/players/*.png
 images/players/*.jpg
 images/players/*.jpeg
@@ -24,6 +48,5 @@ images/players/roster_cache.json
 images/players/daily_progress.json
 images/players/api_request_usage.json
 images/players/unmatched_players.csv
-images/players/*.tmp
-
 images/players/profile_search_cache.json
+images/players/*.tmp

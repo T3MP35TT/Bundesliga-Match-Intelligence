@@ -10,6 +10,7 @@ import argparse
 import csv
 import logging
 import os
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -101,14 +102,51 @@ def _fetch_openligadb_teams(shortcut: str, season: int) -> list[dict[str, Any]]:
     return teams
 
 
+def _api_football_search_term(team_name: str) -> str:
+    """Return the ASCII alphanumeric/space search format required by API-Football."""
+    query = " ".join(collector.normalise(team_name).split())
+    if not query or not query.isascii() or re.fullmatch(r"[a-z0-9 ]+", query) is None:
+        raise ValueError(f"Could not create a valid API-Football team search for {team_name!r}.")
+    return query
+
+
+def _club_match_key(team_name: str) -> str:
+    """Canonicalise common German club prefixes and season-number suffixes.
+
+    Matching remains exact after normalisation; this does not use fuzzy matching.
+    """
+    tokens = collector.team_key(team_name).split()
+    # These are club-name prefixes that API-Football and OpenLigaDB do not always
+    # include consistently (for example, DSC Arminia vs Arminia Bielefeld).
+    removable_prefixes = {"dsc", "sg", "ssv", "ksc"}
+    while tokens and tokens[0] in removable_prefixes:
+        tokens.pop(0)
+    tokens = [token for token in tokens if not token.isdigit()]
+    return " ".join(tokens)
+
+
+def _checked_on_current_utc_day(value: object) -> bool:
+    """Avoid duplicate lookups today, but retry yesterday's failed mappings after UTC reset."""
+    if not value:
+        return False
+    try:
+        stamp = datetime.fromisoformat(str(value))
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        return stamp.astimezone(timezone.utc).date() == collector.utc_now().date()
+    except (TypeError, ValueError):
+        return False
+
+
 def _resolve_api_football_team(client: Any, openligadb_team_name: str) -> dict[str, Any] | None:
-    """Resolve one club by name without requesting a season-restricted API endpoint."""
-    payload = client.get("teams", {"search": openligadb_team_name})
+    """Resolve one German club using API-Football-safe text and exact canonical matching."""
+    search_term = _api_football_search_term(openligadb_team_name)
+    payload = client.get("teams", {"search": search_term})
     rows = payload.get("response")
     if not isinstance(rows, list):
         return None
 
-    wanted_key = collector.team_key(openligadb_team_name)
+    wanted_key = _club_match_key(openligadb_team_name)
     wanted_exact = collector.normalise(openligadb_team_name)
     candidates: list[dict[str, Any]] = []
     for row in rows:
@@ -123,11 +161,12 @@ def _resolve_api_football_team(client: Any, openligadb_team_name: str) -> dict[s
             continue
         if not name or team_id <= 0 or country != "germany":
             continue
-        if collector.team_key(name) == wanted_key:
+        if _club_match_key(name) == wanted_key:
             candidates.append({"team_id": team_id, "team_name": name, "country": "Germany"})
 
     # Prefer a single exact normalized name. Never guess between two possible clubs.
-    exact = [item for item in candidates if collector.normalise(item["team_name"]) == wanted_exact]
+    exact = [item for item in candidates if _club_match_key(item["team_name"]) == wanted_key
+             and collector.normalise(item["team_name"]) == wanted_exact]
     if len(exact) == 1:
         return exact[0]
     if len(exact) > 1:
@@ -242,7 +281,7 @@ def discover_league_teams(
             if (
                 isinstance(previous_attempt, dict)
                 and previous_attempt.get("status") in {"unmatched", "error"}
-                and _age_is_fresh(previous_attempt.get("checked_at"), hours=TEAM_CACHE_MAX_AGE_HOURS)
+                and _checked_on_current_utc_day(previous_attempt.get("checked_at"))
             ):
                 complete = False
                 continue
@@ -259,6 +298,7 @@ def discover_league_teams(
                     "status": "error",
                     "reason": str(exc),
                     "checked_at": collector.utc_now().isoformat(),
+                    "search_term": _api_football_search_term(open_team["openligadb_team_name"]),
                 }
                 collector.save_json(TEAM_LIST_CACHE, cache)
                 logging.warning("API-Football team lookup failed for %s: %s", open_team["openligadb_team_name"], exc)
@@ -269,8 +309,9 @@ def discover_league_teams(
                 attempts[open_id] = {
                     "team_name": open_team["openligadb_team_name"],
                     "status": "unmatched",
-                    "reason": "No unique German API-Football team matched the current OpenLigaDB club name.",
+                    "reason": "No unique German API-Football team matched the normalised club name.",
                     "checked_at": collector.utc_now().isoformat(),
+                    "search_term": _api_football_search_term(open_team["openligadb_team_name"]),
                 }
                 logging.warning("No unique API-Football team match for current club: %s", open_team["openligadb_team_name"])
                 complete = False

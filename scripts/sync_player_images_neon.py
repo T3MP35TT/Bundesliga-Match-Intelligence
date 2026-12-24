@@ -305,6 +305,18 @@ def main() -> int:
         "Player-photo sync finished. API collector code=%s; image records=%s; full roster verified=%s.",
         collector_code, len(rows), complete_roster,
     )
+
+    # State, partial portraits and metadata have already been saved above. Do not
+    # report a green GitHub Actions run when collection stopped at the API quota,
+    # team mapping is incomplete, or no usable portraits were uploaded. The next
+    # scheduled run can resume safely from the persisted Neon state.
+    if collector_code != 0 or not complete_roster or not rows:
+        logging.error(
+            "Photo sync is incomplete (collector_code=%s, complete_roster=%s, image_records=%s). "
+            "Progress was saved to Neon; retry on the next UTC day.",
+            collector_code, complete_roster, len(rows),
+        )
+        return 1
     return 0
 
 

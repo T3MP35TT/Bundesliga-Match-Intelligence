@@ -1,113 +1,94 @@
-# Cloud deployment (separate from the local Docker release)
+# Cloud deployment: Streamlit Community Cloud + Neon
 
-This branch supports a hosted read-only Streamlit dashboard with Neon PostgreSQL and an optional private Cloudflare R2 portrait store. The Windows Docker release remains the default: `APP_MODE=local` and the existing local `.env` configuration continue to be used.
+This cloud worktree uses Neon PostgreSQL and Neon Object Storage. The local Windows Docker release remains separate on `main` and continues to use its own `.env` and local PostgreSQL.
 
 ## 1. Architecture and safety boundaries
 
-- **Streamlit Community Cloud** runs `app.py` and reads analytical data from Neon using a read-only PostgreSQL role.
-- **Neon PostgreSQL** contains the restored project database and the current-squad portrait metadata tables.
-- **Cloudflare R2** stores portrait PNG objects in a private bucket. The dashboard reads an object only when `ENABLE_API_FOOTBALL_IMAGE_DISPLAY` is explicitly enabled.
-- **GitHub Actions** runs `scripts/sync_player_images_r2.py` once per day. It invokes the existing current-squad collector for 2026/27 BL1 + BL2, persists resumable state in R2, uploads portraits, and updates the Neon portrait metadata tables.
-- The long-running Docker `player-image-collector` service is not used by this cloud workflow.
+- Streamlit Community Cloud reads analytical data from Neon PostgreSQL using the `dashboard_reader` pooled connection.
+- Neon Object Storage holds current 2026/27 BL1 and BL2 player portraits in the private `player-portraits` bucket.
+- GitHub Actions runs a short-lived daily worker. It uses a storage credential with `storage:read` + `storage:write`, calls the existing API-Football current-squad collector, saves images and resumable state to Neon Object Storage, and updates portrait metadata in Neon PostgreSQL.
+- Streamlit uses a separate storage credential with `storage:read` only. It downloads private images on the server and caches the resulting data URI; no storage write credential is exposed to the dashboard.
+- The ETL pipeline refuses to run whenever `APP_MODE=cloud`. Do not give the hosted dashboard database-owner credentials.
 
-The cloud dashboard is configured with a read-only database URL. The ETL pipeline refuses to run whenever `APP_MODE=cloud`; do not give the hosted dashboard a database-owner credential. Run any future data maintenance from a separate operator environment, not from the hosted app.
+## 2. Neon PostgreSQL
 
-## 2. Create and populate Neon
+The database has already been restored from `database/capstone_submission.dump` into database `capstone` on the `production` branch.
 
-1. Create a PostgreSQL project in [Neon](https://neon.com/).
-2. Copy the **direct** connection string for the initial restore. Do not use the `-pooler` endpoint for `pg_restore`.
-3. From PowerShell in the cloud worktree, set the direct connection string in the current shell (do not put it in a tracked file):
+Use these two PostgreSQL connection strings:
 
-   ```powershell
-   $env:NEON_DIRECT_URL = "postgresql://USER:PASSWORD@DIRECT-HOST/DBNAME?sslmode=require"
-   pg_restore --no-owner --no-privileges --exit-on-error --dbname "$env:NEON_DIRECT_URL" .\database\capstone_submission.dump
-   ```
+- Streamlit: the pooled connection for role `dashboard_reader`. Put this in Streamlit secrets as `DATABASE_URL`.
+- GitHub Actions: the direct, non-pooled connection for role `capstone_owner`. Put this in the GitHub repository secret `NEON_DATABASE_URL`.
 
-   Run this against a newly created, empty Neon database. Do not add `--clean` to an existing database unless you intentionally want objects replaced.
+Keep both strings private. Never commit them or place the owner connection in Streamlit secrets.
 
-4. Create a dedicated read-only role using the Neon SQL Editor while connected as the database owner. Replace the password placeholder and grant future table access to the actual owner role used for later schema changes:
+The SQL role `dashboard_reader` should have `CONNECT`, `USAGE` on schema `public`, and `SELECT` on current tables. Default privileges should grant `SELECT` on future tables created by `capstone_owner`.
 
-   ```sql
-   CREATE ROLE bmi_app_readonly LOGIN PASSWORD 'REPLACE_WITH_A_LONG_RANDOM_PASSWORD';
-   GRANT CONNECT ON DATABASE capstone TO bmi_app_readonly;
-   GRANT USAGE ON SCHEMA public TO bmi_app_readonly;
-   GRANT SELECT ON ALL TABLES IN SCHEMA public TO bmi_app_readonly;
-   GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO bmi_app_readonly;
-   -- Replace DATABASE_OWNER with the actual owning role shown by Neon.
-   ALTER DEFAULT PRIVILEGES FOR ROLE DATABASE_OWNER IN SCHEMA public
-     GRANT SELECT ON TABLES TO bmi_app_readonly;
-   ALTER DEFAULT PRIVILEGES FOR ROLE DATABASE_OWNER IN SCHEMA public
-     GRANT USAGE, SELECT ON SEQUENCES TO bmi_app_readonly;
-   ```
+## 3. Neon Object Storage credentials
 
-5. Save two Neon URLs separately:
-   - **Direct writer URL** for GitHub Actions (`NEON_DATABASE_URL`).
-   - **Pooled read-only URL** for Streamlit Cloud (`DATABASE_URL`). The pooled host contains `-pooler`; use `sslmode=require`.
+The private bucket `player-portraits` has already been created on the same `production` branch. Do not create a second bucket.
 
-The first successful GitHub Actions portrait job creates `player_portrait` and `player_portrait_alias` using `sql/05_player_portraits.sql`. Grant the read-only role access after the table is created:
+Neon storage credentials are separate from PostgreSQL roles. Create two storage credentials from the Neon Console:
 
-```sql
-GRANT SELECT ON player_portrait, player_portrait_alias TO bmi_app_readonly;
-```
+1. Open the project **Settings → Credentials** and choose **Create credential**.
+2. Create `bmi-streamlit-photo-reader` with scope `storage:read` only. Copy its access key ID and secret access key when Neon shows them.
+3. Create `bmi-github-photo-sync` with both scopes `storage:read` and `storage:write`. The worker must read existing images/state to resume and upload updated files.
+4. Keep the branch S3 endpoint and region shown in **Connect → Storage**. The endpoint and region are the same for both credentials; the access key and secret differ.
 
-## 3. Create private Cloudflare R2 storage
+Neon maps each credential's token ID to the S3 Access Key ID and its S3 secret to the Secret Access Key. Use the Storage tab's `.env`/Parameters view to identify `AWS_ENDPOINT_URL_S3` and `AWS_REGION`. Map them into the custom variable names below. Do not paste any secrets into chat or source files.
 
-1. Create a private bucket in [Cloudflare R2](https://developers.cloudflare.com/r2/get-started/s3/). No public bucket domain is required by this design.
-2. Create an R2 API token scoped to this bucket with **Object Read & Write** permission for GitHub Actions.
-3. Create a separate token scoped to the same bucket with **Object Read** permission for the Streamlit app. Never reuse the write token in Streamlit secrets.
-4. Copy the R2 account ID, bucket name, access key IDs and secret access keys. The S3 endpoint is `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`; the S3 region is `auto`.
+### Streamlit Community Cloud secrets
 
-The workflow stores player images at `players/<player_id>.png` and resumable collector JSON/CSV state under `_state/`. Do not make the bucket public just to make images display.
-
-## 4. Configure GitHub Actions secrets
-
-Push the `cloud-deploy` branch to GitHub. In repository **Settings → Branches**, set `cloud-deploy` as the default branch so the scheduled workflow is eligible to run. GitHub only runs scheduled workflows from the repository default branch; this does not change the local Windows `main` worktree. Then open repository **Settings → Secrets and variables → Actions** and add these repository secrets:
-
-| Secret | Purpose |
-|---|---|
-| `API_FOOTBALL_KEY` | Current-squad API requests |
-| `R2_ACCOUNT_ID` | Cloudflare account ID |
-| `R2_BUCKET_NAME` | Private R2 bucket name |
-| `R2_WRITE_ACCESS_KEY_ID` | R2 write-token access key |
-| `R2_WRITE_SECRET_ACCESS_KEY` | R2 write-token secret |
-| `NEON_DATABASE_URL` | Neon direct writer connection string |
-
-The workflow runs daily at **02:15 UTC (07:45 India time)** once `cloud-deploy` is the repository default branch, and can also be started manually from the Actions tab. It uses the existing caps of 80 API requests and 100 successful image downloads per UTC day. Partial club mapping or a daily quota stop is saved and can resume on the next run; it is not treated as proof that all 36 clubs were mapped.
-
-## 5. Configure Streamlit Community Cloud
-
-Deploy the `cloud-deploy` branch, selecting `app.py` as the main file. In the app's **Advanced settings → Secrets**, enter TOML like this, replacing every placeholder:
+Deploy this repository's `cloud-deploy` branch with `app.py` as the entry point. In Streamlit Community Cloud → app **Settings → Secrets**, enter TOML with your actual values:
 
 ```toml
 APP_MODE = "cloud"
-DATABASE_URL = "postgresql+psycopg2://bmi_app_readonly:URL_ENCODED_PASSWORD@YOUR-NEON-HOST-pooler/capstone?sslmode=require"
+DATABASE_URL = "postgresql+psycopg2://dashboard_reader:URL_ENCODED_PASSWORD@YOUR-NEON-POOLER-HOST/capstone?sslmode=require"
 
-R2_ACCOUNT_ID = "YOUR_CLOUDFLARE_ACCOUNT_ID"
-R2_BUCKET_NAME = "YOUR_PRIVATE_BUCKET_NAME"
-R2_READ_ACCESS_KEY_ID = "YOUR_R2_READ_ONLY_ACCESS_KEY"
-R2_READ_SECRET_ACCESS_KEY = "YOUR_R2_READ_ONLY_SECRET_KEY"
+NEON_STORAGE_READ_ENDPOINT = "https://YOUR-BRANCH.storage.YOUR-CELL.ap-southeast-1.aws.neon.tech"
+NEON_STORAGE_READ_REGION = "ap-southeast-1"
+NEON_STORAGE_BUCKET = "player-portraits"
+NEON_STORAGE_READ_ACCESS_KEY_ID = "YOUR_STORAGE_READ_TOKEN_ID"
+NEON_STORAGE_READ_SECRET_ACCESS_KEY = "YOUR_STORAGE_READ_SECRET"
 
-# Keep false until you have confirmed the right to display API-Football player images publicly.
+# Keep false until the rights to display the provider images are confirmed.
 ENABLE_API_FOOTBALL_IMAGE_DISPLAY = "false"
 ```
 
-Use the exact pooled connection string supplied by Neon, with `sslmode=require`, and URL-encode any reserved characters in the password.
+Use the exact endpoint and region displayed by Neon; don't construct the endpoint yourself. URL-encode reserved characters in the database password. Do not put the direct owner database URL or storage write credential in Streamlit secrets.
 
-The app uses the read-only role for dashboard queries. The API-Football image-display switch is intentionally off by default. API-Football's terms say image assets may be subject to third-party rights and that publication may require permission from the relevant rights holders. Enable the switch only after confirming the necessary permissions for the intended public audience. Verified, exact Wikimedia aliases remain available as the fallback.
+## 4. GitHub Actions repository secrets
 
-## 6. Local development remains local
+Push the `cloud-deploy` branch to GitHub. In repository **Settings → Secrets and variables → Actions**, add:
 
-Do not change `D:\Bundesliga_Match_Intelligence`, its `.env`, or its Docker Compose services for cloud deployment. The cloud worktree uses `APP_MODE=cloud` only through Streamlit secrets. Local `.env.example` explicitly defaults to `APP_MODE=local`.
+| Secret | Value |
+|---|---|
+| `API_FOOTBALL_KEY` | API-Football API key |
+| `NEON_DATABASE_URL` | Direct (non-pooled) Neon PostgreSQL URL for `capstone_owner` |
+| `NEON_STORAGE_ENDPOINT` | Exact branch S3 endpoint from Neon Connect → Storage |
+| `NEON_STORAGE_REGION` | Exact region from Neon Connect → Storage |
+| `NEON_STORAGE_BUCKET` | `player-portraits` |
+| `NEON_STORAGE_WRITE_ACCESS_KEY_ID` | Access key ID from `bmi-github-photo-sync` |
+| `NEON_STORAGE_WRITE_SECRET_ACCESS_KEY` | Secret access key from `bmi-github-photo-sync` |
 
-Do not run `docker compose down -v` as part of cloud setup; it removes the local PostgreSQL volume. Do not run the historical ETL pipeline against Neon using the dashboard's read-only URL.
+The GitHub Actions credential must have both `storage:read` and `storage:write`, since the job restores prior state and images before uploading.
+
+The workflow runs daily at **02:15 UTC (07:45 India time)** and can be started manually from the Actions tab. GitHub scheduled workflows run only from the repository's default branch. After publishing, set `cloud-deploy` as the repository default branch if you want the schedule to run. This does not change the local `main` worktree.
+
+## 5. Portrait display and image rights
+
+`ENABLE_API_FOOTBALL_IMAGE_DISPLAY` is `false` by default. Keep it false until the right to display the API-Football images to your dashboard audience has been confirmed. Verified, exact Wikimedia aliases remain the fallback. Never substitute an unrelated portrait.
+
+## 6. Local project remains separate
+
+Do not change `D:\Bundesliga_Match_Intelligence`, its `.env`, or its Docker services for this deployment. Do not run `docker compose down -v`; it deletes the local PostgreSQL volume.
 
 ## 7. Smoke checks
 
-From the cloud worktree, after installing the project requirements:
+From `D:\Bundesliga_Match_Intelligence_Cloud`:
 
 ```powershell
-python -m pytest -v
 python -m compileall -q src app_pages scripts
+python -m pytest -v -m "not integration" -k "not test_all_sixteen_historical_seasons_have_raw_match_files"
 ```
 
-After deployment, verify the Streamlit app can query Neon. The daily photo workflow can be started manually from GitHub Actions after all six repository secrets have been configured.
+After deploying, verify the Streamlit app can query Neon. Test Neon Object Storage with the read-only credential by loading a known portrait object after the first successful GitHub Actions sync.

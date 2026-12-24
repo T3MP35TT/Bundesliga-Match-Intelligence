@@ -261,4 +261,4 @@ The restore helper validates archive paths and writes only below `data/raw/`. Th
 
 ## Optional cloud deployment
 
-The isolated `cloud-deploy` branch supports Streamlit Community Cloud, Neon PostgreSQL, private Cloudflare R2 portrait storage, and a scheduled GitHub Actions image sync. See [`docs/cloud_deployment.md`](docs/cloud_deployment.md). The local Windows Docker setup remains the default and is maintained separately on `main`.
+The isolated `cloud-deploy` branch supports Streamlit Community Cloud, Neon PostgreSQL, private Neon Object Storage for player portraits, and a scheduled GitHub Actions image sync. See [`docs/cloud_deployment.md`](docs/cloud_deployment.md). The local Windows Docker setup remains the default and is maintained separately on `main`.

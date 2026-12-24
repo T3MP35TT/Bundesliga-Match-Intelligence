@@ -1,4 +1,4 @@
-"""Cloud-only player portrait lookup from Neon metadata and private Cloudflare R2."""
+"""Cloud portrait lookup from Neon PostgreSQL metadata and private Neon Object Storage."""
 from __future__ import annotations
 
 import base64
@@ -13,7 +13,7 @@ from src.database.connection import get_engine
 
 @st.cache_data(ttl=900, show_spinner=False)
 def _load_portrait_records() -> list[dict[str, Any]]:
-    """Load current portrait aliases from Neon; the dashboard performs no API calls."""
+    """Load current portrait aliases from Neon PostgreSQL; never call image APIs here."""
     query = text(
         """
         SELECT p.player_id, p.player_name AS portrait_name, p.object_key,
@@ -33,33 +33,38 @@ def _load_portrait_records() -> list[dict[str, Any]]:
 
 
 @st.cache_resource(show_spinner=False)
-def _r2_client(account_id: str, access_key_id: str, secret_access_key: str):
+def _neon_storage_client(endpoint: str, region: str, access_key_id: str, secret_access_key: str):
     import boto3
     from botocore.config import Config
 
     return boto3.client(
         "s3",
-        endpoint_url=f"https://{account_id}.r2.cloudflarestorage.com",
+        endpoint_url=endpoint,
         aws_access_key_id=access_key_id,
         aws_secret_access_key=secret_access_key,
-        region_name="auto",
-        config=Config(signature_version="s3v4", retries={"max_attempts": 3, "mode": "standard"}),
+        region_name=region,
+        config=Config(
+            signature_version="s3v4",
+            s3={"addressing_style": "path"},
+            retries={"max_attempts": 3, "mode": "standard"},
+        ),
     )
 
 
 @st.cache_data(ttl=3600, max_entries=512, show_spinner=False)
-def _r2_png_data_uri(
-    account_id: str,
+def _neon_png_data_uri(
+    endpoint: str,
+    region: str,
     bucket_name: str,
     access_key_id: str,
     secret_access_key: str,
     object_key: str,
 ) -> str | None:
-    """Fetch one private R2 object and return a browser-ready PNG data URI."""
+    """Fetch one private Neon Object Storage object and return a browser-ready PNG data URI."""
     from botocore.exceptions import BotoCoreError, ClientError
 
     try:
-        response = _r2_client(account_id, access_key_id, secret_access_key).get_object(
+        response = _neon_storage_client(endpoint, region, access_key_id, secret_access_key).get_object(
             Bucket=bucket_name, Key=object_key
         )
         image_bytes = response["Body"].read()
@@ -71,19 +76,20 @@ def _r2_png_data_uri(
 
 
 def find_cloud_player_photo(player_name: str, expected_team: str) -> dict[str, str] | None:
-    """Return a current-squad API-Football portrait only when explicitly enabled.
+    """Return a current-squad portrait only when public display is explicitly enabled.
 
-    API-Football image rights can be held by third parties. Display is therefore
-    opt-in and remains disabled until the project owner confirms permissions.
+    API-Football image rights can be held by third parties. Display therefore remains
+    opt-in until the project owner confirms permissions for the intended audience.
     """
     if not setting_enabled("ENABLE_API_FOOTBALL_IMAGE_DISPLAY", False):
         return None
 
-    account_id = (get_setting("R2_ACCOUNT_ID") or "").strip()
-    bucket_name = (get_setting("R2_BUCKET_NAME") or "").strip()
-    access_key_id = (get_setting("R2_READ_ACCESS_KEY_ID") or "").strip()
-    secret_access_key = (get_setting("R2_READ_SECRET_ACCESS_KEY") or "").strip()
-    if not all((account_id, bucket_name, access_key_id, secret_access_key)):
+    endpoint = (get_setting("NEON_STORAGE_READ_ENDPOINT") or "").strip()
+    region = (get_setting("NEON_STORAGE_READ_REGION") or "").strip()
+    bucket_name = (get_setting("NEON_STORAGE_BUCKET") or "").strip()
+    access_key_id = (get_setting("NEON_STORAGE_READ_ACCESS_KEY_ID") or "").strip()
+    secret_access_key = (get_setting("NEON_STORAGE_READ_SECRET_ACCESS_KEY") or "").strip()
+    if not all((endpoint, region, bucket_name, access_key_id, secret_access_key)):
         return None
 
     from app_pages.api_football_player_photos import player_name_matches, team_key
@@ -96,8 +102,7 @@ def find_cloud_player_photo(player_name: str, expected_team: str) -> dict[str, s
     try:
         records = _load_portrait_records()
     except Exception:
-        # Missing first-run table or temporary Neon connectivity should not break
-        # player statistics; the caller can still use verified Wikimedia aliases.
+        # Missing first-run table or temporary Neon connectivity should not break the player page.
         return None
 
     matches = [
@@ -111,12 +116,11 @@ def find_cloud_player_photo(player_name: str, expected_team: str) -> dict[str, s
 
     record = next(iter(unique.values()))
     object_key = str(record.get("object_key") or "")
-    # Only accept the numeric player-object naming convention used by the sync job.
     if object_key != f"players/{int(record['player_id'])}.png":
         return None
 
-    image_data_uri = _r2_png_data_uri(
-        account_id, bucket_name, access_key_id, secret_access_key, object_key
+    image_data_uri = _neon_png_data_uri(
+        endpoint, region, bucket_name, access_key_id, secret_access_key, object_key
     )
     if not image_data_uri:
         return None

@@ -1,4 +1,4 @@
-"""One-shot GitHub Actions job: update current BL1/BL2 portraits in private R2 and Neon."""
+"""One-shot GitHub Actions job: update current BL1/BL2 portraits in Neon Object Storage and Neon PostgreSQL."""
 from __future__ import annotations
 
 import json
@@ -41,20 +41,23 @@ def required_env(name: str) -> str:
     return value
 
 
-def create_r2_client():
-    account_id = required_env("R2_ACCOUNT_ID")
+def create_neon_storage_client():
     return boto3.client(
         "s3",
-        endpoint_url=f"https://{account_id}.r2.cloudflarestorage.com",
-        aws_access_key_id=required_env("R2_WRITE_ACCESS_KEY_ID"),
-        aws_secret_access_key=required_env("R2_WRITE_SECRET_ACCESS_KEY"),
-        region_name="auto",
-        config=Config(signature_version="s3v4", retries={"max_attempts": 4, "mode": "standard"}),
+        endpoint_url=required_env("NEON_STORAGE_WRITE_ENDPOINT"),
+        aws_access_key_id=required_env("NEON_STORAGE_WRITE_ACCESS_KEY_ID"),
+        aws_secret_access_key=required_env("NEON_STORAGE_WRITE_SECRET_ACCESS_KEY"),
+        region_name=required_env("NEON_STORAGE_WRITE_REGION"),
+        config=Config(
+            signature_version="s3v4",
+            s3={"addressing_style": "path"},
+            retries={"max_attempts": 4, "mode": "standard"},
+        ),
     )
 
 
 def bucket_name() -> str:
-    return required_env("R2_BUCKET_NAME")
+    return required_env("NEON_STORAGE_BUCKET")
 
 
 def _is_missing_object(exc: ClientError) -> bool:
@@ -111,7 +114,7 @@ def download_existing_current_images(s3, bucket: str, manifest: dict[str, Any]) 
         except ClientError as exc:
             if not _is_missing_object(exc):
                 raise
-    logging.info("Restored %s existing current-squad portraits from R2.", restored)
+    logging.info("Restored %s existing current-squad portraits from Neon Object Storage.", restored)
     return restored
 
 
@@ -211,7 +214,7 @@ def upload_state_and_images(s3, bucket: str, manifest: dict[str, Any], rows: lis
         path = IMAGE_DIR / filename
         if path.is_file():
             s3.upload_file(str(path), bucket, f"_state/{filename}")
-    logging.info("Saved collector state and %s current-squad PNG files to private R2 storage.", len(rows))
+    logging.info("Saved collector state and %s current-squad PNG files to private Neon Object Storage.", len(rows))
 
 
 def sync_neon(rows: list[dict[str, Any]], *, complete_roster: bool) -> None:
@@ -279,7 +282,7 @@ def main() -> int:
         force=True,
     )
     IMAGE_DIR.mkdir(parents=True, exist_ok=True)
-    s3 = create_r2_client()
+    s3 = create_neon_storage_client()
     bucket = bucket_name()
     download_state(s3, bucket)
     previous_manifest = load_manifest()

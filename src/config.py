@@ -7,17 +7,56 @@ from dotenv import load_dotenv
 from sqlalchemy.engine import URL
 
 ROOT = Path(__file__).resolve().parents[1]
-# Load the project-local file deterministically; it is never committed.
+# Local development keeps using the project-local .env file. It is never committed.
 load_dotenv(ROOT / ".env", override=True)
+
+
+def get_setting(name: str, default: str | None = None) -> str | None:
+    """Read a setting from environment variables, then Streamlit Cloud secrets.
+
+    Import Streamlit lazily so ETL and GitHub Actions can use this module without
+    requiring a Streamlit runtime or a local secrets.toml file.
+    """
+    value = os.getenv(name)
+    if value not in (None, ""):
+        return value
+    try:
+        import streamlit as st
+
+        secret_value = st.secrets.get(name)
+        if secret_value not in (None, ""):
+            return str(secret_value)
+    except Exception:
+        # Streamlit secrets are unavailable in ordinary CLI/test processes.
+        pass
+    return default
+
+
+def setting_enabled(name: str, default: bool = False) -> bool:
+    value = get_setting(name)
+    if value is None:
+        return default
+    return value.strip().casefold() in {"1", "true", "yes", "on"}
+
+
+APP_MODE = str(get_setting("APP_MODE", "local")).strip().casefold()
+if APP_MODE not in {"local", "cloud"}:
+    raise ValueError("APP_MODE must be either 'local' or 'cloud'.")
 
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 REPORTS_DIR = ROOT / "reports"
 
-_database_url = os.getenv("DATABASE_URL")
+_database_url = get_setting("DATABASE_URL")
 _postgres_password = os.getenv("POSTGRES_PASSWORD")
-if _postgres_password is not None:
+if APP_MODE == "cloud":
+    if not _database_url:
+        raise RuntimeError(
+            "APP_MODE=cloud requires DATABASE_URL in Streamlit secrets or environment variables."
+        )
+    DATABASE_URL = _database_url
+elif _postgres_password is not None:
     # URL.create safely quotes @, :, #, / and other reserved characters in passwords.
     DATABASE_URL = URL.create(
         drivername="postgresql+psycopg2",
@@ -29,6 +68,7 @@ if _postgres_password is not None:
     )
 else:
     DATABASE_URL = _database_url or "postgresql+psycopg2://analyst:change_me@127.0.0.1:5432/capstone"
+
 API_BASE_URL = os.getenv("OPENLIGADB_BASE_URL", "https://api.openligadb.de").rstrip("/")
 API_USER_AGENT = os.getenv(
     "OPENLIGADB_USER_AGENT",

@@ -7,7 +7,7 @@ import random
 import time
 from datetime import datetime, timezone
 
-from src.config import LEAGUES, RAW_DIR, SEASONS, DEFAULT_SIMULATIONS, ROOT
+from src.config import APP_MODE, LEAGUES, RAW_DIR, SEASONS, DEFAULT_SIMULATIONS, ROOT
 from src.database.connection import get_engine, execute_schema
 from src.extract.historical import collect_full, collect_incremental
 from src.extract.client import OpenLigaDBClient
@@ -151,6 +151,11 @@ def run_pipeline(mode: str = "full", force_extract: bool = False, skip_model: bo
                  skip_simulation: bool = False, n_sims: int = DEFAULT_SIMULATIONS, seed: int = 42,
                  from_raw: bool = False, models_only: bool = False,
                  include_reference_endpoints: bool = False) -> dict:
+    if APP_MODE == "cloud":
+        raise PermissionError(
+            "The hosted cloud application is read-only. Run ETL maintenance from "
+            "a separate operator environment with an explicitly managed writer connection."
+        )
     if include_reference_endpoints and (from_raw or mode != "full" or models_only):
         raise ValueError("--include-reference-endpoints is for full API extraction. Run a full extraction; cached match and table files are skipped.")
     if models_only and skip_model:

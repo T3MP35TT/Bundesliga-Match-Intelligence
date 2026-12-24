@@ -7,9 +7,10 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
 
-from src.config import DATABASE_URL, ROOT
+from src.config import ROOT
+from src.database.connection import get_engine
 
 
 APP_CSS = r"""
@@ -650,7 +651,7 @@ hr { border-color:var(--bmi-line); margin:1.2rem 0; }
 
 @st.cache_resource
 def engine():
-    return create_engine(DATABASE_URL, pool_pre_ping=True, future=True)
+    return get_engine()
 
 
 @st.cache_data(ttl=300, show_spinner=False)

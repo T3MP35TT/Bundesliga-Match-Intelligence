@@ -258,3 +258,7 @@ The restore helper validates archive paths and writes only below `data/raw/`. Th
 ### Populated database handoff
 
 `VERIFY_FINAL.ps1` exports the rebuilt PostgreSQL database as `database/capstone_submission.dump` after the raw-only pipeline succeeds. This target-machine dump is the portable populated-database deliverable; it is generated locally and is intentionally excluded from Git. See `database/README.md` for restoration instructions.
+
+## Optional cloud deployment
+
+The isolated `cloud-deploy` branch supports Streamlit Community Cloud, Neon PostgreSQL, private Cloudflare R2 portrait storage, and a scheduled GitHub Actions image sync. See [`docs/cloud_deployment.md`](docs/cloud_deployment.md). The local Windows Docker setup remains the default and is maintained separately on `main`.

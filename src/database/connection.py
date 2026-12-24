@@ -2,12 +2,17 @@
 from __future__ import annotations
 from functools import lru_cache
 from sqlalchemy import create_engine, text
-from src.config import DATABASE_URL
+from src.config import APP_MODE, DATABASE_URL
 
 
 @lru_cache(maxsize=1)
 def get_engine():
-    return create_engine(DATABASE_URL, pool_pre_ping=True, future=True)
+    options = {"pool_pre_ping": True, "future": True}
+    if APP_MODE == "cloud":
+        # Keep Community Cloud connection usage modest; Neon pooled URLs are
+        # recommended for app workloads with short-lived query connections.
+        options.update(pool_size=3, max_overflow=2, pool_recycle=900, pool_timeout=30)
+    return create_engine(DATABASE_URL, **options)
 
 
 def execute_schema(engine=None) -> None:

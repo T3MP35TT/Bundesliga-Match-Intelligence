@@ -1,26 +1,23 @@
-# Documentation index
+# Documentation guide
 
-These documents are organised by the task a maintainer or evaluator needs to perform. The root `README.md` is the entry point.
+This folder contains the maintained project documentation. It is intentionally organised by task rather than by installer version, patch number or development milestone.
 
-| Guide | Use it for |
+| Document | Use it when you need to... |
 |---|---|
-| `execution_guide.md` | Windows setup, environment, Docker start/stop and dashboard launch |
-| `reproducibility.md` | Restore the supplied database dump or rebuild from the raw JSON layer |
-| `pipeline_and_data.md` | API extraction, raw layer, transformation, database load, incremental mode and DQ gates |
-| `elo_and_simulations.md` | Elo update logic, train/test split, probabilities, evaluation and 10,000-run season simulations |
-| `data_quality_and_limitations.md` | Recorded warnings, unusable official snapshot and safe interpretation |
-| `testing_and_validation.md` | Pytest, SQL validation, dashboard validation, performance benchmark and final acceptance |
-| `requirements_traceability.md` | Mapping from the Project 2 PDF to implementation and evidence |
-| `architecture.md` / `etl_flow.md` | Component architecture and ETL sequence |
-| `er_diagram.md` / `data_dictionary.md` | Database relationships and field definitions |
-| `SQL_Analysis_Queries.md` | Readable copy of all 18 analysis tasks; executable SQL is in `../sql/03_analysis_queries.sql` |
-| `docker_runbook.md` | Docker service operation and database persistence |
-| `performance_report.md` | Latest recorded EXPLAIN ANALYZE before/after measurement |
-| `exception_resolution_guide.md` | Official table and source-data exception explanations |
-| `goal_event_data_completeness.md` / `goal_event_recovery_etl_persistence.md` | Goal-event coverage and separately audited recovery provenance |
-| `idempotency_acceptance_2026-12-21.md` | Recorded repeat-load acceptance evidence |
-| `player_photo_credits.md` / `player_profile_v11_1_roles_sources.md` | Local player asset and profile/role provenance |
-| `github_release_runbook.md` | Source repository and optional raw-data release process |
-| `submission_checklist.md` | Final handoff checklist |
+| [Architecture and deployment](architecture_and_deployment.md) | Understand the system, local Docker mode, cloud Neon mode, GitHub deployment and credential boundaries. |
+| [Reproducibility](reproducibility.md) | Set up Windows, restore the database snapshot, rebuild from raw JSON or run the app. |
+| [Data pipeline](data_pipeline.md) | Understand extraction, transformation, loading, validation, models, marts and pipeline commands. |
+| [API and data sources](api_and_data_sources.md) | Configure OpenLigaDB, understand request behaviour and review optional API-Football enrichment. |
+| [Data model and SQL](data_model_and_sql.md) | Understand table relationships, table grain, marts and the 18 analytical SQL exercises. |
+| [Analytics and models](analytics_and_models.md) | Review Elo methodology, evaluation metrics, season simulation assumptions and SQL performance. |
+| [Data quality and limitations](data_quality_and_limitations.md) | Interpret provider gaps, official-table exceptions, event recovery and DQ results. |
+| [Testing and validation](testing_and_validation.md) | Run pytest and the SQL, dashboard, benchmark and finalisation checks. |
+| [Requirements traceability](requirements_traceability.md) | Map the capstone brief to implementation and acceptance evidence. |
+| [Player data and attribution](player_data_and_attribution.md) | Understand scorer/role coverage, portrait provenance and redistribution restrictions. |
+| [Submission evidence](submission_evidence.md) | Locate screenshots, machine-generated reports and handoff deliverables. |
 
-The submission deliberately does not include a presentation/demo script. The PDF asks for a demonstration as an evaluation activity, not as a source-code or database deliverable.
+## Documentation maintenance
+
+Keep this folder focused on the current supported behaviour. Do not add separate documents for each installer version, patch, validation rerun or temporary development state. Update the relevant guide when behaviour changes, and record dated test results in `testing_and_validation.md` rather than creating a new file for every run.
+
+The executable SQL remains under `../sql/`; the database schema files are the authority for exact column definitions and constraints. The root `README.md` is the project entry point; this page is the documentation index.

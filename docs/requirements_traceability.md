@@ -1,34 +1,32 @@
-# Assignment requirements traceability
+# Requirements traceability
 
-This matrix maps the supplied 16-page *Bundesliga Match Intelligence* brief to the project implementation. A `runtime evidence` item must be generated from the populated database on the target machine; source-code presence alone is not proof that live data exists.
+This guide maps the supplied Bundesliga Match Intelligence project brief to the implementation areas and the evidence used for acceptance. Runtime evidence must come from the populated database; the presence of a source-code file alone is not proof that the feature was executed.
 
-| Brief requirement | Project location / evidence | Acceptance method |
+| Requirement area | Implementation | Acceptance evidence |
 |---|---|---|
-| 1. and 2. Bundesliga, seasons 2010–2025 | `src/config.py`, `src/extract/historical.py`, `data/raw/` | 32 league-season combinations present; 306 matches and 18 clubs when complete |
-| Raw responses saved before transformation | `src/extract/`, `data/raw/` | Raw JSON exists and `--from-raw` rebuild succeeds without API calls |
-| OpenLigaDB match and official table data | `getmatchdata`, `getbltable` in `src/extract/client.py` | Raw manifests and `table_validation` rows |
-| Available teams and season goal-getters | `getavailableteams`, `getgoalgetters` client methods and `--include-reference-endpoints` | Raw reference endpoint files loaded into `ref_available_team` and `ref_goal_getter`; use only the fields the API supplies |
-| PostgreSQL dimensions and facts | `sql/01_schema.sql` | Primary keys, foreign keys, check constraints and row-count validation |
-| Official table reconciliation | `table_validation`, SQL exercise 11 | All discrepancies listed; unusable provider snapshots distinguished from points deductions |
-| 18 SQL analysis exercises | `sql/03_analysis_queries.sql`, `docs/SQL_Analysis_Queries.md`, Streamlit SQL Lab | Execute exercises 01–17; exercise 18 via EXPLAIN benchmark |
-| Elo ratings and no future leakage | `src/models/elo.py`, `tests/test_elo.py`, `tests/test_end_to_end_guardrails.py` | Pre-match ratings and chronological tests; train 2010–2018, test 2019–2025 |
-| Three-way probabilities and historical baseline | `src/models/evaluation.py`, `model_prediction`, `model_evaluation` | Brier score, log loss, accuracy and calibration diagnostics |
-| 10,000-run Poisson season simulation | `src/models/simulation.py`, `sim_results` | 10,000 simulations for each stored season/matchday snapshot |
-| Idempotent and incremental ETL | `src/database/loader.py`, `src/extract/historical.py`, `src/pipeline.py` | Repeat full/from-raw and incremental mode; no duplicate fact rows |
-| ETL logs and at least 12 DQ checks | `etl_run_log`, `dq_results`, `src/quality/checks.py` | Export with `scripts/export_submission_evidence.py` |
-| One-command operation and retries | `src/pipeline.py`, `scripts/run_pipeline.ps1` | Run pipeline and inspect step logs |
-| At least 10 automated tests | `tests/` | `pytest -q -ra` |
-| Docker PostgreSQL and app container | Root `docker-compose.yml`, `Dockerfile`, `.dockerignore` | `docker compose config`; `docker compose up -d --build`; verify both services healthy |
-| Required Streamlit pages | `pages/` | AppTest / `scripts/validate_dashboard.py`; manually confirm filters and interactions |
-| ER diagram, data dictionary, workflow and insights | `docs/`, `reports/insights_report.md` | Review all documentation and include measured outputs |
-| EXPLAIN ANALYZE before/after | `scripts/performance_benchmark.py`, `reports/performance_benchmark.md` | Report actual plans and timings; do not claim a speedup unless measured |
-| Notebook checkpoint | `notebooks/01_openligadb_api_exploration.ipynb` | Run against local raw JSON; inspect a full match and three match result types |
-| Presentation / 10-minute demo | `docs/demo_script.md` | Deliver the live demo using actual results |
+| 1. and 2. Bundesliga, 2010/11–2025/26 | `src/config.py`, `src/extract/`, `data/raw/` | 32 league-season combinations audited |
+| Preserve raw responses before transformation | `src/extract/`, `data/raw/` | Raw audit and offline `--from-raw` rebuild |
+| Match, official-table and reference API data | OpenLigaDB client methods | Raw snapshots and corresponding reference/validation rows |
+| PostgreSQL schema and warehouse | `sql/01_schema.sql`, `src/database/` | Schema, keys, constraints and populated database |
+| Reconstructed official tables | `table_validation`, analytics code | Discrepancies and unusable source snapshots explicitly reported |
+| 18 analytical SQL exercises | `sql/03_analysis_queries.sql` | SQL validator and result outputs; exercise 18 benchmarked separately |
+| Elo and no-future leakage | `src/models/elo.py`, tests | Chronological train/test split and leakage guardrails |
+| Three-way probabilities and evaluation | `src/models/evaluation.py` | Brier, log loss, accuracy and calibration outputs |
+| Season simulations | `src/models/simulation.py` | 10,000 seeded runs per stored matchday snapshot |
+| Idempotent / incremental ETL | `src/database/loader.py`, `src/pipeline.py`, extraction code | Repeatable raw rebuild and incremental run logs |
+| ETL and data-quality evidence | `etl_run_log`, `dq_results`, `src/quality/` | Exported CSVs and screenshots |
+| Docker local environment | `docker-compose.yml`, `Dockerfile` | Compose configuration and working local stack |
+| Streamlit application | `app.py`, `analysis_pages/`, `sections/`, `app_pages/` | Dashboard validation and interactive review |
+| Database documentation | `docs/data_model_and_sql.md` | ERD, grain definitions and analytical SQL catalogue |
+| Cloud deployment | `cloud-deploy`, Streamlit Community Cloud, Neon | Hosted dashboard configuration and secret boundaries |
+| Performance benchmark | `scripts/performance_benchmark.py` | Actual before/after plans and timings |
+| Automated tests | `tests/`, `pyproject.toml` | Recorded test output and repeatable command |
+| Documentation and handoff | Root README and `docs/` | Consolidated guides and submission evidence |
 
-## Important scope boundary: player rosters
+## Scope boundary: player roster
 
-The brief asks for top scorers per season and penalty share. It mentions OpenLigaDB's `getgoalgetters` endpoint, which provides season goal-getter rows, and `getavailableteams`, which provides clubs. The brief does not define a full player-roster source or require appearances, assists, squad membership or playing positions. The Player Statistics page therefore reports recorded scorer data only. A complete registered squad list requires a separate roster data provider and must not be inferred from goal events.
+The brief's player-related source endpoints provide season goal-getter records, not a complete registered squad, appearance list, position history or full captaincy feed. The Player Statistics page therefore reports recorded scorer data and verified role metadata only. It must not be described as a complete roster database.
 
-## Known source-data limitations
+## Source-data caveat
 
-The API is community-maintained. Missing minutes, scorer identities, running scores, incomplete events and unusable official snapshots are preserved and reported. Analyses that require a trustworthy event order exclude affected matches. The project must not fabricate source values to make validation counts look complete.
+Missing goal minutes, scorer identities, event rows and unusable official-table snapshots are disclosed in the data-quality guide. They are provider limitations unless a safe, documented source correction is available; they must not be filled with invented values to make the dataset appear complete.

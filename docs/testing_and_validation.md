@@ -1,23 +1,23 @@
 # Testing and validation
 
-## Recorded Windows acceptance results
+## 1. Standard commands
 
-The latest user-run verification on Windows, Python 3.11.9, completed on 23 December 2026:
+Run from the project root with the local Python environment active and PostgreSQL available for database-backed checks.
 
-| Check | Result |
-|---|---:|
-| `python -m pytest -v` | 32 passed, 0 failed |
-| `python scripts/validate_sql.py` | 20 read-only SQL statements passed |
-| `python scripts/validate_dashboard.py` | PASS; 6 navigation destinations, 4 workspace section tabs, 14 original analytical modules, 18 page checks |
-| `python scripts/finalize_validation.py` | PASS |
-| Latest-season simulations | 1,260 rows; 10,000 runs for each of 70 league/matchday snapshots |
-| Query 18 benchmark | Before 31.879 ms; after 31.346 ms; 1.67% faster in that run |
+```powershell
+# Standard automated test suite
+python -m pytest -v
 
-These are the user's recorded Windows results, not a claim that the same timings will be reproduced on every machine. The performance measurement depends on PostgreSQL version, hardware, cache state and data state.
+# Compact repeat run
+python -m pytest -q
 
-## Commands to reproduce the checks
+# Focused Elo leakage checks
+python -m pytest -v -k "leakage"
+```
 
-Start PostgreSQL first (`docker compose up -d db`), then run from the project root:
+No PowerShell wrapper is required to run pytest. The PostgreSQL integration test requires the local database and the integration setting described by the test configuration.
+
+## 2. Database-backed acceptance checks
 
 ```powershell
 python scripts/audit_raw_data.py
@@ -27,37 +27,66 @@ python scripts/validate_dashboard.py
 python scripts/build_insights_report.py
 python scripts/export_submission_evidence.py
 python scripts/finalize_validation.py
-python -m pytest -v
 ```
 
-If the database has not yet been populated, restore `database/capstone_submission.dump` or run the offline raw rebuild described in `reproducibility.md` before validation.
+Start PostgreSQL before running the database-backed checks. If the database is not populated, restore the supplied snapshot or perform the offline raw rebuild described in [Reproducibility](reproducibility.md).
 
-## What each validator checks
+## 3. What the validators do
 
-- `audit_raw_data.py`: required raw season files, JSON integrity and complete historical match seasons.
-- `validate_sql.py`: executes the saved read-only SQL exercises and stores result CSVs under `reports/sql_validation/`.
-- `performance_benchmark.py`: measures query 18 before and after dedicated indexes and writes a benchmark report.
-- `validate_dashboard.py`: runs Streamlit AppTest checks across navigation and page modules; writes `reports/dashboard_validation.json`.
-- `build_insights_report.py`: creates the database-backed `reports/insights_report.md`.
-- `export_submission_evidence.py`: exports ETL run log, DQ outcomes, official table exceptions and model evaluation evidence.
-- `finalize_validation.py`: checks raw integrity, pipeline/model state, 10k simulations, SQL, dashboard rendering, benchmark and report outputs; writes `reports/final_validation_summary.json`.
-- `python -m pytest -v`: runs parser, API-client, ETL, model/leakage, SQL, dashboard, raw tooling and PostgreSQL integration tests.
+| Tool | Purpose / output |
+|---|---|
+| `scripts/audit_raw_data.py` | Checks required raw season inputs and JSON integrity; writes a raw-data audit report. |
+| `scripts/validate_sql.py` | Executes the read-only analytical SQL blocks and saves results under `reports/sql_validation/`. |
+| `scripts/performance_benchmark.py` | Captures before/after `EXPLAIN (ANALYZE, BUFFERS)` plans for the rolling-form query. |
+| `scripts/validate_dashboard.py` | Runs Streamlit AppTest checks across the navigation destinations and page modules. |
+| `scripts/build_insights_report.py` | Produces the database-backed `reports/insights_report.md`. |
+| `scripts/export_submission_evidence.py` | Exports ETL, DQ, official-table exception and model-evaluation evidence. |
+| `scripts/finalize_validation.py` | Checks the raw-data, pipeline/model, simulation, SQL, dashboard, benchmark and report outputs; writes a final validation summary. |
+| `python -m pytest -v` | Runs the configured automated suite, including the parser, API client, ETL, model/leakage, SQL, dashboard and configured PostgreSQL integration tests. |
 
-## Warnings vs failures
+## 4. Recorded Windows acceptance — 23 December 2026
 
-The Streamlit AppTest process may print `ScriptRunContext` warnings because pages are rendered outside a running browser session. Streamlit may also print a `use_container_width` deprecation warning. Those messages are not failures if the validator exits successfully and writes `status: PASS`.
+The latest supplied validation report records:
 
-Source-data WARN checks are intentionally non-blocking when their severity is WARN. They remain disclosed in `docs/data_quality_and_limitations.md`. A failed ERROR-severity check must block analytical mart refresh/acceptance.
+| Check | Recorded result |
+|---|---:|
+| `python -m pytest -v` | 32 passed, 0 failed |
+| `python scripts/validate_sql.py` | 20 read-only SQL statements passed |
+| `python scripts/validate_dashboard.py` | PASS; 6 navigation destinations, 4 workspace section tabs, 14 analytical modules and 18 page checks |
+| `python scripts/finalize_validation.py` | PASS |
+| Latest-season simulations | 70 league/matchday snapshots, 10,000 runs each; 1,260 team-snapshot rows |
+| Query 18 benchmark | 31.879 ms before; 31.346 ms after (1.67% faster in that run) |
 
-## Latest evidence files
+Performance figures depend on hardware, PostgreSQL version, data size and cache state. They are measurements from the recorded environment, not guaranteed results on another system.
 
-- `reports/final_validation_summary.json`
+## 5. Historical test-count note
+
+An earlier Windows run on 21 December 2026 recorded 392 passed tests, including a live PostgreSQL integration test. A later project-level validation report on 23 December recorded 32 passed tests. These reports were produced under different test-collection/configuration states; do not add the counts together or present them as one run. For the current handoff, use the later 23 December acceptance record and reproduce it with the commands above.
+
+The project testing structure also separates concise project-level tests from detailed regression tests. Review `pyproject.toml` and the test configuration before comparing counts across branches or historical runs.
+
+## 6. Interpreting warnings
+
+- A source-data WARN can be non-blocking and should remain documented.
+- An ERROR-severity rule that has `passed=true` and `failed_rows=0` is a successful check.
+- Streamlit AppTest can print `ScriptRunContext` or deprecation warnings when rendered outside a live browser; judge the validator by its exit code and structured PASS result.
+- A green test suite does not prove upstream API event completeness. Review [Data quality and limitations](data_quality_and_limitations.md) separately.
+
+## 7. Evidence outputs
+
+Retain the machine-generated outputs where present:
+
+- `reports/raw_data_audit.json`
+- `reports/pipeline_latest.json`
+- `reports/sql_validation/latest.json` and result CSVs
+- `reports/performance_benchmark.json` and `.md`
 - `reports/dashboard_validation.json`
-- `reports/sql_validation/latest.json` and the accompanying 20 CSV outputs
-- `reports/performance_benchmark.json` and `reports/performance_benchmark.md`
+- `reports/final_validation_summary.json`
 - `reports/insights_report.md`
 - `reports/submission_evidence/etl_run_log.csv`
 - `reports/submission_evidence/dq_results.csv`
 - `reports/submission_evidence/dq_results_with_run.csv`
 - `reports/submission_evidence/official_table_exceptions.csv`
 - `reports/submission_evidence/model_evaluation.csv`
+
+The manually captured ETL and DQ screenshots are in `docs/evidence/`.

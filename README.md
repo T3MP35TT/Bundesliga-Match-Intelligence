@@ -125,7 +125,7 @@ flowchart LR
 - The GitHub Actions worker uses a separate storage credential with `storage:read` and `storage:write` so it can resume and update its work.
 - Credentials, passwords and API keys belong in local environment files or the relevant secret manager, never in source code or committed files.
 
-See [`docs/cloud_deployment.md`](docs/cloud_deployment.md) for the cloud configuration and secret names.
+See [`docs/architecture_and_deployment.md`](docs/architecture_and_deployment.md) for the cloud configuration and secret names.
 
 ## 5. Data source and coverage
 
@@ -202,7 +202,7 @@ The PostgreSQL warehouse separates descriptive entities from measurable events a
 
 The `fact_team_match` analytical relation provides one row per team per fixture. It supports team-perspective SQL analysis such as form, home/away splits and window-function exercises.
 
-Schema, indexes and analytical queries are maintained under [`sql/`](sql/). The entity relationships are documented in [`docs/er_diagram.md`](docs/er_diagram.md), and field definitions are in [`docs/data_dictionary.md`](docs/data_dictionary.md).
+Schema, indexes and analytical queries are maintained under [`sql/`](sql/). The entity relationships are documented in [`docs/data_model_and_sql.md`](docs/data_model_and_sql.md), and field definitions are in [`docs/data_model_and_sql.md`](docs/data_model_and_sql.md).
 
 ## 8. Modelling and simulation
 
@@ -304,7 +304,7 @@ The hosted deployment uses the `cloud-deploy` branch and `app.py` as the Streaml
 5. Add the separate Neon Object Storage read-only settings if player portraits are enabled.
 6. Configure the GitHub Actions repository secrets for the separate scheduled portrait worker.
 
-The exact secret names, connection roles, storage settings and deployment safeguards are documented in [`docs/cloud_deployment.md`](docs/cloud_deployment.md). Never paste real credentials into the README, GitHub source files or issue discussions.
+The exact secret names, connection roles, storage settings and deployment safeguards are documented in [`docs/architecture_and_deployment.md`](docs/architecture_and_deployment.md). Never paste real credentials into the README, GitHub source files or issue discussions.
 
 The cloud database is Neon PostgreSQL. Neon Object Storage is used for private portrait files; it is separate from the relational database. The cloud dashboard is a read-oriented application, while controlled data and enrichment operations use separate credentials and automation. The scheduled portrait worker is configured for 02:15 UTC (07:45 India time) and can also be started manually from the GitHub Actions tab; scheduled workflow execution depends on the repository default branch being configured appropriately.
 
@@ -416,16 +416,16 @@ Bundesliga-Match-Intelligence/
 
 | Document | Purpose |
 |---|---|
-| [`docs/architecture.md`](docs/architecture.md) | System architecture and component responsibilities |
-| [`docs/etl_flow.md`](docs/etl_flow.md) | ETL process and data movement |
-| [`docs/er_diagram.md`](docs/er_diagram.md) | Relational warehouse relationships |
-| [`docs/data_dictionary.md`](docs/data_dictionary.md) | Table and column definitions |
-| [`docs/pipeline_and_data.md`](docs/pipeline_and_data.md) | Pipeline modes, source data and warehouse model |
+| [`docs/architecture_and_deployment.md`](docs/architecture_and_deployment.md) | System architecture and component responsibilities |
+| [`docs/data_pipeline.md`](docs/data_pipeline.md) | ETL process and data movement |
+| [`docs/data_model_and_sql.md`](docs/data_model_and_sql.md) | Relational warehouse relationships |
+| [`docs/data_model_and_sql.md`](docs/data_model_and_sql.md) | Table and column definitions |
+| [`docs/data_pipeline.md`](docs/data_pipeline.md) | Pipeline modes, source data and warehouse model |
 | [`docs/requirements_traceability.md`](docs/requirements_traceability.md) | Mapping of project requirements to implementation evidence |
 | [`docs/testing_and_validation.md`](docs/testing_and_validation.md) | Test strategy and validation notes |
-| [`docs/exception_resolution_guide.md`](docs/exception_resolution_guide.md) | Source-data and reconciliation exceptions |
-| [`docs/cloud_deployment.md`](docs/cloud_deployment.md) | Streamlit Community Cloud, Neon and GitHub Actions configuration |
-| [`docs/SQL_Analysis_Queries.md`](docs/SQL_Analysis_Queries.md) | Numbered analytical SQL exercises |
+| [`docs/data_quality_and_limitations.md`](docs/data_quality_and_limitations.md) | Source-data and reconciliation exceptions |
+| [`docs/architecture_and_deployment.md`](docs/architecture_and_deployment.md) | Streamlit Community Cloud, Neon and GitHub Actions configuration |
+| [`docs/data_model_and_sql.md`](docs/data_model_and_sql.md) | Numbered analytical SQL exercises |
 | [`database/README.md`](database/README.md) | Populated database snapshot and restoration notes |
 
 ## 16. Evidence and reproducibility

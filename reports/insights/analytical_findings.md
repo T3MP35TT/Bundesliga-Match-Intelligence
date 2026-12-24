@@ -1,6 +1,6 @@
 # Bundesliga Match Intelligence — Analytical Findings
 
-Generated (UTC): 2026-12-24T17:05:14.397981+00:00
+Generated (UTC): 2026-12-24T18:12:26.121876+00:00
 
 ## Dataset coverage
 
@@ -37,5 +37,5 @@ league_shortcut season_label  matches  goals_per_match
 ## Supporting files
 
 - Analytical tables: `reports/tables/`
-- Interactive charts: `reports/charts/`
+- Static PNG charts: `reports/charts/`
 - Data-quality extracts: `reports/data_quality/`

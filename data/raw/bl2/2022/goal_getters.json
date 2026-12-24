@@ -1,0 +1,1382 @@
+[
+  {
+    "goalGetterId": 18551,
+    "goalGetterName": "T. Kleindienst",
+    "goalCount": 22
+  },
+  {
+    "goalGetterId": 18601,
+    "goalGetterName": "R. Glatzel",
+    "goalCount": 19
+  },
+  {
+    "goalGetterId": 19018,
+    "goalGetterName": "S. Skrzybski",
+    "goalCount": 15
+  },
+  {
+    "goalGetterId": 19241,
+    "goalGetterName": "C. Teuchert",
+    "goalCount": 13
+  },
+  {
+    "goalGetterId": 18585,
+    "goalGetterName": "F. Schleusener",
+    "goalCount": 13
+  },
+  {
+    "goalGetterId": 18467,
+    "goalGetterName": "D. Kownacki",
+    "goalCount": 12
+  },
+  {
+    "goalGetterId": 18525,
+    "goalGetterName": "F. Reese",
+    "goalCount": 11
+  },
+  {
+    "goalGetterId": 19412,
+    "goalGetterName": "T. Boyd",
+    "goalCount": 11
+  },
+  {
+    "goalGetterId": 18280,
+    "goalGetterName": "J. Beste",
+    "goalCount": 11
+  },
+  {
+    "goalGetterId": 18976,
+    "goalGetterName": "P. Tietz",
+    "goalCount": 11
+  },
+  {
+    "goalGetterId": 18370,
+    "goalGetterName": "B. Hrgota",
+    "goalCount": 11
+  },
+  {
+    "goalGetterId": 18401,
+    "goalGetterName": "M. Wanitzek",
+    "goalCount": 10
+  },
+  {
+    "goalGetterId": 18446,
+    "goalGetterName": "M. Pieringer",
+    "goalCount": 10
+  },
+  {
+    "goalGetterId": 18724,
+    "goalGetterName": "K. Pröger",
+    "goalCount": 10
+  },
+  {
+    "goalGetterId": 19482,
+    "goalGetterName": "I. Pherai",
+    "goalCount": 10
+  },
+  {
+    "goalGetterId": 19319,
+    "goalGetterName": "L. Daschner",
+    "goalCount": 9
+  },
+  {
+    "goalGetterId": 18708,
+    "goalGetterName": "R. Leipertz",
+    "goalCount": 9
+  },
+  {
+    "goalGetterId": 18333,
+    "goalGetterName": "R. Hack",
+    "goalCount": 9
+  },
+  {
+    "goalGetterId": 19498,
+    "goalGetterName": "A. Ujah",
+    "goalCount": 9
+  },
+  {
+    "goalGetterId": 18749,
+    "goalGetterName": "L. Reis",
+    "goalCount": 9
+  },
+  {
+    "goalGetterId": 19406,
+    "goalGetterName": "K. Duah",
+    "goalCount": 8
+  },
+  {
+    "goalGetterId": 19123,
+    "goalGetterName": "J. Irvine",
+    "goalCount": 8
+  },
+  {
+    "goalGetterId": 19195,
+    "goalGetterName": "M. Kaufmann",
+    "goalCount": 8
+  },
+  {
+    "goalGetterId": 19416,
+    "goalGetterName": "M. Kwarteng",
+    "goalCount": 8
+  },
+  {
+    "goalGetterId": 18787,
+    "goalGetterName": "R. Ache",
+    "goalCount": 8
+  },
+  {
+    "goalGetterId": 19187,
+    "goalGetterName": "R. Königsdörffer",
+    "goalCount": 8
+  },
+  {
+    "goalGetterId": 18423,
+    "goalGetterName": "H. Nielsen",
+    "goalCount": 7
+  },
+  {
+    "goalGetterId": 18974,
+    "goalGetterName": "B. Manu",
+    "goalCount": 7
+  },
+  {
+    "goalGetterId": 18335,
+    "goalGetterName": "J. Serra",
+    "goalCount": 7
+  },
+  {
+    "goalGetterId": 19132,
+    "goalGetterName": "M. Beier",
+    "goalCount": 7
+  },
+  {
+    "goalGetterId": 18983,
+    "goalGetterName": "B. Lasme",
+    "goalCount": 7
+  },
+  {
+    "goalGetterId": 19559,
+    "goalGetterName": "B. Atik",
+    "goalCount": 7
+  },
+  {
+    "goalGetterId": 18565,
+    "goalGetterName": "P. Owusu",
+    "goalCount": 7
+  },
+  {
+    "goalGetterId": 18421,
+    "goalGetterName": "J. Green",
+    "goalCount": 6
+  },
+  {
+    "goalGetterId": 18420,
+    "goalGetterName": "D. Kinsombi",
+    "goalCount": 6
+  },
+  {
+    "goalGetterId": 18621,
+    "goalGetterName": "F. Klaus",
+    "goalCount": 6
+  },
+  {
+    "goalGetterId": 18992,
+    "goalGetterName": "S. Conteh",
+    "goalCount": 6
+  },
+  {
+    "goalGetterId": 18323,
+    "goalGetterName": "F. Platte",
+    "goalCount": 6
+  },
+  {
+    "goalGetterId": 18527,
+    "goalGetterName": "F. Muslija",
+    "goalCount": 6
+  },
+  {
+    "goalGetterId": 18402,
+    "goalGetterName": "D. Thomalla",
+    "goalCount": 6
+  },
+  {
+    "goalGetterId": 18303,
+    "goalGetterName": "S. Appelkamp",
+    "goalCount": 6
+  },
+  {
+    "goalGetterId": 19233,
+    "goalGetterName": "C. Kinsombi",
+    "goalCount": 6
+  },
+  {
+    "goalGetterId": 19415,
+    "goalGetterName": "D. Köhn",
+    "goalCount": 5
+  },
+  {
+    "goalGetterId": 16022,
+    "goalGetterName": "J. Eggestein",
+    "goalCount": 5
+  },
+  {
+    "goalGetterId": 19451,
+    "goalGetterName": "J. Ceka",
+    "goalCount": 5
+  },
+  {
+    "goalGetterId": 18356,
+    "goalGetterName": "L. Benes",
+    "goalCount": 5
+  },
+  {
+    "goalGetterId": 19194,
+    "goalGetterName": "M. Hartel",
+    "goalCount": 5
+  },
+  {
+    "goalGetterId": 19478,
+    "goalGetterName": "P. Hercher",
+    "goalCount": 5
+  },
+  {
+    "goalGetterId": 18307,
+    "goalGetterName": "F. Bartels",
+    "goalCount": 5
+  },
+  {
+    "goalGetterId": 19081,
+    "goalGetterName": "L. Fröde",
+    "goalCount": 5
+  },
+  {
+    "goalGetterId": 18541,
+    "goalGetterName": "K. Caliskaner",
+    "goalCount": 5
+  },
+  {
+    "goalGetterId": 18326,
+    "goalGetterName": "F. Klos",
+    "goalCount": 5
+  },
+  {
+    "goalGetterId": 19852,
+    "goalGetterName": "L. Schaub",
+    "goalCount": 5
+  },
+  {
+    "goalGetterId": 15530,
+    "goalGetterName": "K. Kraus",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 16004,
+    "goalGetterName": "M. Wunderlich",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 18695,
+    "goalGetterName": "M. Okugawa",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 18394,
+    "goalGetterName": "A. Albers",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 18310,
+    "goalGetterName": "R. Hennings",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 18451,
+    "goalGetterName": "J. Justvan",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 16426,
+    "goalGetterName": "S. Schimmer",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 18729,
+    "goalGetterName": "M. Wintzheimer",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19452,
+    "goalGetterName": "K. Redondo",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19208,
+    "goalGetterName": "J. Medic",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19192,
+    "goalGetterName": "P. Pfeiffer",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 18302,
+    "goalGetterName": "D. Srbeny",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19469,
+    "goalGetterName": "P. Nebel",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19278,
+    "goalGetterName": "D. Ginczek",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19548,
+    "goalGetterName": "C. Piccini",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19549,
+    "goalGetterName": "D. Michalski",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 18342,
+    "goalGetterName": "B. Jatta",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 18638,
+    "goalGetterName": "A. Esswein",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19580,
+    "goalGetterName": "L. Lauberbach",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19584,
+    "goalGetterName": "M. Saliakas",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 18504,
+    "goalGetterName": "K. Peterson",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19611,
+    "goalGetterName": "A. Sieb",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19624,
+    "goalGetterName": "J. Consbruch",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19625,
+    "goalGetterName": "T. Ito",
+    "goalCount": 4
+  },
+  {
+    "goalGetterId": 19404,
+    "goalGetterName": "T. Becker",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 18711,
+    "goalGetterName": "L. Paqarada",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 18534,
+    "goalGetterName": "M. Mehlem",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 18937,
+    "goalGetterName": "C. Daferner",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19409,
+    "goalGetterName": "D. Hanslik",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 18773,
+    "goalGetterName": "J. Bachmann",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19017,
+    "goalGetterName": "R. Schallenberg",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19110,
+    "goalGetterName": "B. Pichler",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19462,
+    "goalGetterName": "S. Rapp",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 18279,
+    "goalGetterName": "T. Kempe",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19468,
+    "goalGetterName": "S. Muroya",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19471,
+    "goalGetterName": "T. Breithaupt",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19476,
+    "goalGetterName": "A. Donkor",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 18405,
+    "goalGetterName": "P. Mainka",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 18479,
+    "goalGetterName": "P. Heise",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19486,
+    "goalGetterName": "B. Tomiak",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 18305,
+    "goalGetterName": "F. Kaufmann",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19502,
+    "goalGetterName": "C. Metcalfe",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 18539,
+    "goalGetterName": "M. Heyer",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19325,
+    "goalGetterName": "E. Iyoha",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19095,
+    "goalGetterName": "J. Heuer",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19606,
+    "goalGetterName": "J. Dompé",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19615,
+    "goalGetterName": "S. Vasiliadis",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19235,
+    "goalGetterName": "N. Fröling",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19106,
+    "goalGetterName": "C. Makridis",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19774,
+    "goalGetterName": "D. Elfadli",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19118,
+    "goalGetterName": "C. Klarer",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19850,
+    "goalGetterName": "M. Rohr",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 20010,
+    "goalGetterName": "F. Evina",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 20016,
+    "goalGetterName": "O. Afolayan",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 20021,
+    "goalGetterName": "L. Jensen",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 15211,
+    "goalGetterName": "M. Zimmermann",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 19590,
+    "goalGetterName": "A. Condé",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 18487,
+    "goalGetterName": "S. Kittel",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 20041,
+    "goalGetterName": "F. Lohkemper",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 20040,
+    "goalGetterName": "D. Dumic",
+    "goalCount": 3
+  },
+  {
+    "goalGetterId": 18595,
+    "goalGetterName": "A. Mühling",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18675,
+    "goalGetterName": "E. Valentini",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18639,
+    "goalGetterName": "K. Sessa",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19152,
+    "goalGetterName": "K. Schumacher",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18535,
+    "goalGetterName": "M. Komenda",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19453,
+    "goalGetterName": "O. Vilhelmsson",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19429,
+    "goalGetterName": "A. Beck",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18778,
+    "goalGetterName": "M. Batmaz",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19280,
+    "goalGetterName": "A. Kutucu",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18503,
+    "goalGetterName": "A. Hoffmann",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19470,
+    "goalGetterName": "R. Obermair",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18583,
+    "goalGetterName": "B. Ajdini",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18403,
+    "goalGetterName": "J. Gondorf",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18641,
+    "goalGetterName": "M. Sobottka",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19477,
+    "goalGetterName": "T. Raschl",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18935,
+    "goalGetterName": "J. Verhoek",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18692,
+    "goalGetterName": "F. Ronstadt",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19485,
+    "goalGetterName": "M. El Hankouri",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19497,
+    "goalGetterName": "J. Castrop",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19031,
+    "goalGetterName": "L. Tempelmann",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18706,
+    "goalGetterName": "M. Busch",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 16989,
+    "goalGetterName": "J. Müller",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19572,
+    "goalGetterName": "L. Hinterseer",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19569,
+    "goalGetterName": "T. Oberdorf",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19134,
+    "goalGetterName": "S. Asta",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19585,
+    "goalGetterName": "L. Lobinger",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19425,
+    "goalGetterName": "E. Smith",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18596,
+    "goalGetterName": "D. Otto",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19591,
+    "goalGetterName": "K. Okyere Wriedt",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 17360,
+    "goalGetterName": "Owusu",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 14166,
+    "goalGetterName": "Nielsen",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19297,
+    "goalGetterName": "M. Bader",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18722,
+    "goalGetterName": "H. Weydandt",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 17332,
+    "goalGetterName": "Philipp Klement",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19596,
+    "goalGetterName": "M. Papela",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19103,
+    "goalGetterName": "E. Karic",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 16717,
+    "goalGetterName": "Kwarteng",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 17374,
+    "goalGetterName": "Kownacki",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 14931,
+    "goalGetterName": " Leipertz",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19231,
+    "goalGetterName": "F. Pick",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 14858,
+    "goalGetterName": "H. Wahl",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18321,
+    "goalGetterName": "D. Abiama",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19765,
+    "goalGetterName": "J. Niehues",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19767,
+    "goalGetterName": "D. Wiebe",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 16861,
+    "goalGetterName": "Honsak",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18559,
+    "goalGetterName": "F. Porath",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19773,
+    "goalGetterName": "A. Németh",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18604,
+    "goalGetterName": "M. Honsak",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18292,
+    "goalGetterName": "M. Multhaup",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19809,
+    "goalGetterName": "H. Fridjonsson",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18973,
+    "goalGetterName": "D. Dressel",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18969,
+    "goalGetterName": "L. Petkov",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 20026,
+    "goalGetterName": "F. Stojilkovic",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 19320,
+    "goalGetterName": "F. Musiala",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 20050,
+    "goalGetterName": "E. Saad",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 17674,
+    "goalGetterName": "Sonny Kittel",
+    "goalCount": 2
+  },
+  {
+    "goalGetterId": 18372,
+    "goalGetterName": "T. Tillmann",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18445,
+    "goalGetterName": "J. Mees",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19407,
+    "goalGetterName": "C. Krempicki",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 17439,
+    "goalGetterName": "Aleksandr Zhirov",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 17922,
+    "goalGetterName": "Felix Platte",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 3163,
+    "goalGetterName": "Rouwen Hennings",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18425,
+    "goalGetterName": "S. Kerk",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18576,
+    "goalGetterName": "B. Gimber",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19417,
+    "goalGetterName": "M. Gouras",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19273,
+    "goalGetterName": "M. Thalhammer",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 16984,
+    "goalGetterName": "Baris Atik",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 1376,
+    "goalGetterName": "A. Müller",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19450,
+    "goalGetterName": "D. Roßbach",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19216,
+    "goalGetterName": "L. Cueto",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18288,
+    "goalGetterName": "L. Krajnc",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19185,
+    "goalGetterName": "J. Korb",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 14975,
+    "goalGetterName": "M. Franke",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19474,
+    "goalGetterName": "R. Krauße",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19475,
+    "goalGetterName": "N. Gavory",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19479,
+    "goalGetterName": "I. Wunderlich",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18431,
+    "goalGetterName": "A., Hack",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18613,
+    "goalGetterName": "O. Hüsing",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19210,
+    "goalGetterName": "E. Amenyido",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19483,
+    "goalGetterName": "D. Nemeth",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19219,
+    "goalGetterName": "M. Vuskovic",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19487,
+    "goalGetterName": "A. Pululu",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19001,
+    "goalGetterName": "M. Hoffmeier",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18452,
+    "goalGetterName": "A. Seydel",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19303,
+    "goalGetterName": "A. Tanaka",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19581,
+    "goalGetterName": "L. Schuler",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19589,
+    "goalGetterName": "R. Malone",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19405,
+    "goalGetterName": "K. Duha",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19442,
+    "goalGetterName": "B. Henning",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19600,
+    "goalGetterName": "J. Rieckmann",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19601,
+    "goalGetterName": "T. Sanne",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 12313,
+    "goalGetterName": "Thomalla",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 16565,
+    "goalGetterName": "Ito, Tatsuya",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19607,
+    "goalGetterName": "L. Bénes",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 17594,
+    "goalGetterName": "Aaron Opoku",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19610,
+    "goalGetterName": "M. Vuškovic",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19612,
+    "goalGetterName": "D. Reimann",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18443,
+    "goalGetterName": "F. Nürnberger",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18278,
+    "goalGetterName": "C. Kühlwetter",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19616,
+    "goalGetterName": "T. Siersleben",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19619,
+    "goalGetterName": "M. Karbownik",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18636,
+    "goalGetterName": "P. Klement",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19026,
+    "goalGetterName": "C. Soukou",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19620,
+    "goalGetterName": "A. Yildirim",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19312,
+    "goalGetterName": "N. Shipnoski",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19276,
+    "goalGetterName": "S. Ingelsson",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19218,
+    "goalGetterName": "C. Gebauer",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18557,
+    "goalGetterName": "F. Holland",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18564,
+    "goalGetterName": "S. Lorenz",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19766,
+    "goalGetterName": "A. Andrade",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 14925,
+    "goalGetterName": " Hennings",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 16392,
+    "goalGetterName": "Muslija",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19604,
+    "goalGetterName": "J. Elvedi",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 7961,
+    "goalGetterName": "S. Jung",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18723,
+    "goalGetterName": "H. Bockhorn",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19777,
+    "goalGetterName": "P. Erras",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19778,
+    "goalGetterName": "J. Arp",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19780,
+    "goalGetterName": "J. Schöppner",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18936,
+    "goalGetterName": "S. Singh",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19810,
+    "goalGetterName": "B. Oczipka",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19849,
+    "goalGetterName": "J. Niemiec",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18036,
+    "goalGetterName": "Nikola Stojiljkovic",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19851,
+    "goalGetterName": "L. Castaignos",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20013,
+    "goalGetterName": "G. Ramos",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19220,
+    "goalGetterName": "J. Gyamerah",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20015,
+    "goalGetterName": "F. Hübner",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20017,
+    "goalGetterName": "M. Prietl",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20018,
+    "goalGetterName": "B. Kanuric",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 16335,
+    "goalGetterName": "Iyoha",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18424,
+    "goalGetterName": "M. Besuschkow",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18611,
+    "goalGetterName": "J. Nikolaou",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20032,
+    "goalGetterName": "N. de Preville",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20033,
+    "goalGetterName": "F. Jäkel",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19333,
+    "goalGetterName": "L. Holtby",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20036,
+    "goalGetterName": "R. van Drongelen",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 547,
+    "goalGetterName": "Green",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18276,
+    "goalGetterName": "Abiama",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18397,
+    "goalGetterName": "A. Opoku",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19125,
+    "goalGetterName": "J. David",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 826,
+    "goalGetterName": "N. Brown",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19267,
+    "goalGetterName": "K. Ademi",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19242,
+    "goalGetterName": "J. Börner",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19313,
+    "goalGetterName": "J. de Wijs",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19179,
+    "goalGetterName": "A. Dzwigala",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20065,
+    "goalGetterName": "Kwadwo Duah",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18770,
+    "goalGetterName": "Terrence Boyd",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 17726,
+    "goalGetterName": "Mats Møller Dæhli",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 18533,
+    "goalGetterName": "A. Zhirov",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20066,
+    "goalGetterName": "S. Decarli",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 16877,
+    "goalGetterName": "Florent Muslija",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 14407,
+    "goalGetterName": "Denis Thomalla",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20076,
+    "goalGetterName": "Kai Klefisch",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20075,
+    "goalGetterName": "Phillip Tietz",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 17763,
+    "goalGetterName": "Havard Nielsen",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 17832,
+    "goalGetterName": "Cedric Teuchert",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20072,
+    "goalGetterName": "Miro Muheim",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20073,
+    "goalGetterName": "Kaan Caliskaner",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20074,
+    "goalGetterName": "Filip Bilbija",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19315,
+    "goalGetterName": "M. Muheim",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 20084,
+    "goalGetterName": "B. Zivzivadze",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19282,
+    "goalGetterName": "L. Schleimer",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 16977,
+    "goalGetterName": "P. Neumann",
+    "goalCount": 1
+  },
+  {
+    "goalGetterId": 19202,
+    "goalGetterName": "P. Breier",
+    "goalCount": 1
+  }
+]

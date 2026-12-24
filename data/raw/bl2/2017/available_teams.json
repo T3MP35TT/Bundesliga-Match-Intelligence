@@ -1,0 +1,164 @@
+[
+  {
+    "teamId": 199,
+    "teamName": "1. FC Heidenheim 1846",
+    "shortName": "Heidenheim",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/1._FC_Heidenheim_1846.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q162251"
+  },
+  {
+    "teamId": 76,
+    "teamName": "1. FC Kaiserslautern",
+    "shortName": "Kaiserslautern",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Logo_1_FC_Kaiserslautern.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q8466"
+  },
+  {
+    "teamId": 79,
+    "teamName": "1. FC Nürnberg",
+    "shortName": "Nürnberg",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/1._FC_Nürnberg_logo.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q15786"
+  },
+  {
+    "teamId": 80,
+    "teamName": "1. FC Union Berlin",
+    "shortName": "Union Berlin",
+    "teamIconUrl": "https://assets.dfb.de/uploads/000/018/232/small_union-Berlin.jpg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q141971"
+  },
+  {
+    "teamId": 83,
+    "teamName": "DSC Arminia Bielefeld",
+    "shortName": "Bielefeld",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Arminia_Bielefeld_Logo_2021%E2%80%93.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": null
+  },
+  {
+    "teamId": 177,
+    "teamName": "Dynamo Dresden",
+    "shortName": "Dresden",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Logo_SG_Dynamo_Dresden_neu.svg/960px-Logo_SG_Dynamo_Dresden_neu.svg.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q141931"
+  },
+  {
+    "teamId": 74,
+    "teamName": "Eintracht Braunschweig",
+    "shortName": "Braunschweig",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/de/4/45/Logo_Eintracht_Braunschweig.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q154053"
+  },
+  {
+    "teamId": 66,
+    "teamName": "Erzgebirge Aue",
+    "shortName": "Aue",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/de/thumb/1/13/Fc_erzgebirge_aue.svg/960px-Fc_erzgebirge_aue.svg.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": null
+  },
+  {
+    "teamId": 171,
+    "teamName": "FC Ingolstadt 04",
+    "shortName": "Ingolstadt",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/de/thumb/5/55/FC-Ingolstadt_logo.svg/960px-FC-Ingolstadt_logo.svg.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q170117"
+  },
+  {
+    "teamId": 98,
+    "teamName": "FC St. Pauli",
+    "shortName": "St. Pauli",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Fc_st_pauli_logo.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q6463"
+  },
+  {
+    "teamId": 185,
+    "teamName": "Fortuna Düsseldorf",
+    "shortName": "Düsseldorf",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Fortuna_D%C3%BCsseldorf.svg/960px-Fortuna_D%C3%BCsseldorf.svg.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q151747"
+  },
+  {
+    "teamId": 104,
+    "teamName": "Holstein Kiel",
+    "shortName": "Kiel",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Holstein_Kiel_Logo.svg/330px-Holstein_Kiel_Logo.svg.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": null
+  },
+  {
+    "teamId": 181,
+    "teamName": "Jahn Regensburg",
+    "shortName": "Regensburg",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Jahn_Regensburg_logo2014.svg/960px-Jahn_Regensburg_logo2014.svg.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": null
+  },
+  {
+    "teamId": 107,
+    "teamName": "MSV Duisburg",
+    "shortName": "Duisburg",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/en/c/c8/Msv_duisburg%28new%29.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q154293"
+  },
+  {
+    "teamId": 115,
+    "teamName": "SpVgg Greuther Fürth",
+    "shortName": "Fürth",
+    "teamIconUrl": "https://i.imgur.com/pwuVbKr.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q153539"
+  },
+  {
+    "teamId": 118,
+    "teamName": "SV Darmstadt 98",
+    "shortName": "Darmstadt",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/SV_Darmstadt_98_Logo.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q479351"
+  },
+  {
+    "teamId": 119,
+    "teamName": "SV Sandhausen",
+    "shortName": "Sandhausen",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/SV_Sandhausen.svg/1920px-SV_Sandhausen.svg.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": null
+  },
+  {
+    "teamId": 129,
+    "teamName": "VfL Bochum",
+    "shortName": "Bochum",
+    "teamIconUrl": "https://i.imgur.com/5jy3Gfr.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q105861"
+  }
+]

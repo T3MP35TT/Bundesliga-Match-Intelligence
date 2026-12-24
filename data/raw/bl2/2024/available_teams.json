@@ -1,0 +1,164 @@
+[
+  {
+    "teamId": 76,
+    "teamName": "1. FC Kaiserslautern",
+    "shortName": "Kaiserslautern",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Logo_1_FC_Kaiserslautern.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q8466"
+  },
+  {
+    "teamId": 65,
+    "teamName": "1. FC Köln",
+    "shortName": "Köln",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/1._FC_Koeln_Logo_2014%E2%80%93.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q104770"
+  },
+  {
+    "teamId": 78,
+    "teamName": "1. FC Magdeburg",
+    "shortName": "Magdeburg",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/1._FC_Magdeburg.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q155730"
+  },
+  {
+    "teamId": 79,
+    "teamName": "1. FC Nürnberg",
+    "shortName": "Nürnberg",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/1._FC_Nürnberg_logo.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q15786"
+  },
+  {
+    "teamId": 74,
+    "teamName": "Eintracht Braunschweig",
+    "shortName": "Braunschweig",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/de/4/45/Logo_Eintracht_Braunschweig.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q154053"
+  },
+  {
+    "teamId": 9,
+    "teamName": "FC Schalke 04",
+    "shortName": "S04",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/FC_Schalke_04_Logo.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q32494"
+  },
+  {
+    "teamId": 185,
+    "teamName": "Fortuna Düsseldorf",
+    "shortName": "Düsseldorf",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Fortuna_D%C3%BCsseldorf.svg/960px-Fortuna_D%C3%BCsseldorf.svg.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q151747"
+  },
+  {
+    "teamId": 100,
+    "teamName": "Hamburger SV",
+    "shortName": "HSV",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Hamburger_SV_logo.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q51974"
+  },
+  {
+    "teamId": 55,
+    "teamName": "Hannover 96",
+    "shortName": "Hannover",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Hannover_96_Logo.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q33748"
+  },
+  {
+    "teamId": 54,
+    "teamName": "Hertha BSC",
+    "shortName": "Hertha",
+    "teamIconUrl": "https://i.imgur.com/apFwbYZ.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q102720"
+  },
+  {
+    "teamId": 181,
+    "teamName": "Jahn Regensburg",
+    "shortName": "Regensburg",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Jahn_Regensburg_logo2014.svg/960px-Jahn_Regensburg_logo2014.svg.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": null
+  },
+  {
+    "teamId": 105,
+    "teamName": "Karlsruher SC",
+    "shortName": "Karlsruhe",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Karlsruher_SC_Logo_2.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q105853"
+  },
+  {
+    "teamId": 188,
+    "teamName": "Preußen Münster",
+    "shortName": "Münster",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/de/7/7e/SC_Preussen_Muenster_Logo_2018.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q316865"
+  },
+  {
+    "teamId": 31,
+    "teamName": "SC Paderborn 07",
+    "shortName": "Paderborn",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/SC_Paderborn_07_Logo.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q160532"
+  },
+  {
+    "teamId": 115,
+    "teamName": "SpVgg Greuther Fürth",
+    "shortName": "Fürth",
+    "teamIconUrl": "https://i.imgur.com/pwuVbKr.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q153539"
+  },
+  {
+    "teamId": 564,
+    "teamName": "SSV Ulm 1846",
+    "shortName": "SSV Ulm 1846",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/SSV_Ulm_1846_Fussball.svg/960px-SSV_Ulm_1846_Fussball.svg.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": null
+  },
+  {
+    "teamId": 198,
+    "teamName": "SV 07 Elversberg",
+    "shortName": "Elversberg",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/SV_Elversberg_Logo.svg/500px-SV_Elversberg_Logo.svg.png",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": null
+  },
+  {
+    "teamId": 118,
+    "teamName": "SV Darmstadt 98",
+    "shortName": "Darmstadt",
+    "teamIconUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/SV_Darmstadt_98_Logo.svg",
+    "teamGroupName": null,
+    "tla": null,
+    "wikidataId": "Q479351"
+  }
+]

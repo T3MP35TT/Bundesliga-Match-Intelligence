@@ -84,3 +84,6 @@ images/players/*
 !reports/data_quality/
 !reports/data_quality/**
 reports/data_quality/*.zip
+
+# Include historical API JSON for offline rebuilds
+!data/raw/*.json

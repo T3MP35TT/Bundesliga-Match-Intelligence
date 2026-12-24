@@ -68,14 +68,14 @@ python -m src.pipeline --mode incremental
 python -m src.pipeline --models-only --simulations 10000 --seed 42
 ```
 
-`--from-raw` is the preferred reproducibility path after the required raw JSON has been restored. Incremental mode uses update watermarks for active/changed data; it is not a dashboard-start command.
+`--from-raw` is the preferred reproducibility path. The `cloud-deploy` branch includes 32 match-response JSON files, 32 official-table snapshots and `collection_manifest.json` under `data/raw/`; after cloning, audit these files and run the offline build directly. No separate raw-data archive or restore step is required. Incremental mode uses update watermarks for active/changed data; it is not a dashboard-start command.
 
 ## 5. Idempotency and persistence
 
 - Dimension and fact loading uses conflict-aware operations so repeat runs do not create duplicate logical records.
 - A match's goal events are replaced as a set within the load transaction.
 - Separately audited API-Football recovery rows are preserved by the loader through their recovery-audit linkage.
-- API enrichment migrations are additive: the V10 metadata backfill reads existing cached JSON and populates source identifiers, matchday groups, result stages and event comments without replacing full-time scores, goal counts, table validation, Elo or simulation outputs.
+- API enrichment migrations are additive: the metadata backfill reads existing cached JSON and populates source identifiers, matchday groups, result stages and event comments without replacing full-time scores, goal counts, table validation, Elo or simulation outputs.
 - `fact_team_match_base` is the indexed materialized backing relation for team-perspective analysis. The public `fact_team_match` view reads from it.
 
 ## 6. Operations and outputs

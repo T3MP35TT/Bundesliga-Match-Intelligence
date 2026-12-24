@@ -1,0 +1,307 @@
+﻿match_id,date,matchday,home_team,away_team,finished
+72214,2024-08-23T20:30:00,1. Spieltag,Borussia Mönchengladbach,Bayer 04 Leverkusen,True
+72215,2024-08-24T15:30:00,1. Spieltag,RB Leipzig,VfL Bochum,True
+72217,2024-08-24T15:30:00,1. Spieltag,TSG Hoffenheim,Holstein Kiel,True
+72218,2024-08-24T15:30:00,1. Spieltag,SC Freiburg,VfB Stuttgart,True
+72219,2024-08-24T15:30:00,1. Spieltag,FC Augsburg,SV Werder Bremen,True
+72221,2024-08-24T15:30:00,1. Spieltag,1. FSV Mainz 05,1. FC Union Berlin,True
+72216,2024-08-24T18:30:00,1. Spieltag,Borussia Dortmund,Eintracht Frankfurt,True
+72220,2024-08-25T15:30:00,1. Spieltag,VfL Wolfsburg,FC Bayern München,True
+72222,2024-08-25T17:30:00,1. Spieltag,FC St. Pauli,1. FC Heidenheim 1846,True
+72229,2024-08-30T20:30:00,2. Spieltag,1. FC Union Berlin,FC St. Pauli,True
+72224,2024-08-31T15:30:00,2. Spieltag,VfB Stuttgart,1. FSV Mainz 05,True
+72226,2024-08-31T15:30:00,2. Spieltag,Eintracht Frankfurt,TSG Hoffenheim,True
+72228,2024-08-31T15:30:00,2. Spieltag,SV Werder Bremen,Borussia Dortmund,True
+72230,2024-08-31T15:30:00,2. Spieltag,VfL Bochum,Borussia Mönchengladbach,True
+72231,2024-08-31T15:30:00,2. Spieltag,Holstein Kiel,VfL Wolfsburg,True
+72223,2024-08-31T18:30:00,2. Spieltag,Bayer 04 Leverkusen,RB Leipzig,True
+72227,2024-09-01T15:30:00,2. Spieltag,1. FC Heidenheim 1846,FC Augsburg,True
+72225,2024-09-01T17:30:00,2. Spieltag,FC Bayern München,SC Freiburg,True
+72233,2024-09-13T20:30:00,3. Spieltag,Borussia Dortmund,1. FC Heidenheim 1846,True
+72232,2024-09-14T15:30:00,3. Spieltag,RB Leipzig,1. FC Union Berlin,True
+72234,2024-09-14T15:30:00,3. Spieltag,TSG Hoffenheim,Bayer 04 Leverkusen,True
+72235,2024-09-14T15:30:00,3. Spieltag,SC Freiburg,VfL Bochum,True
+72237,2024-09-14T15:30:00,3. Spieltag,VfL Wolfsburg,Eintracht Frankfurt,True
+72239,2024-09-14T15:30:00,3. Spieltag,Borussia Mönchengladbach,VfB Stuttgart,True
+72240,2024-09-14T18:30:00,3. Spieltag,Holstein Kiel,FC Bayern München,True
+72236,2024-09-15T15:30:00,3. Spieltag,FC Augsburg,FC St. Pauli,True
+72238,2024-09-15T17:30:00,3. Spieltag,1. FSV Mainz 05,SV Werder Bremen,True
+72246,2024-09-20T20:30:00,4. Spieltag,FC Augsburg,1. FSV Mainz 05,True
+72244,2024-09-21T15:30:00,4. Spieltag,1. FC Heidenheim 1846,SC Freiburg,True
+72245,2024-09-21T15:30:00,4. Spieltag,SV Werder Bremen,FC Bayern München,True
+72247,2024-09-21T15:30:00,4. Spieltag,1. FC Union Berlin,TSG Hoffenheim,True
+72248,2024-09-21T15:30:00,4. Spieltag,VfL Bochum,Holstein Kiel,True
+72243,2024-09-21T18:30:00,4. Spieltag,Eintracht Frankfurt,Borussia Mönchengladbach,True
+72241,2024-09-22T15:30:00,4. Spieltag,Bayer 04 Leverkusen,VfL Wolfsburg,True
+72242,2024-09-22T17:30:00,4. Spieltag,VfB Stuttgart,Borussia Dortmund,True
+72249,2024-09-22T19:30:00,4. Spieltag,FC St. Pauli,RB Leipzig,True
+72252,2024-09-27T20:30:00,5. Spieltag,Borussia Dortmund,VfL Bochum,True
+72251,2024-09-28T15:30:00,5. Spieltag,RB Leipzig,FC Augsburg,True
+72254,2024-09-28T15:30:00,5. Spieltag,SC Freiburg,FC St. Pauli,True
+72255,2024-09-28T15:30:00,5. Spieltag,VfL Wolfsburg,VfB Stuttgart,True
+72256,2024-09-28T15:30:00,5. Spieltag,1. FSV Mainz 05,1. FC Heidenheim 1846,True
+72257,2024-09-28T15:30:00,5. Spieltag,Borussia Mönchengladbach,1. FC Union Berlin,True
+72250,2024-09-28T18:30:00,5. Spieltag,FC Bayern München,Bayer 04 Leverkusen,True
+72258,2024-09-29T15:30:00,5. Spieltag,Holstein Kiel,Eintracht Frankfurt,True
+72253,2024-09-29T17:30:00,5. Spieltag,TSG Hoffenheim,SV Werder Bremen,True
+72264,2024-10-04T20:30:00,6. Spieltag,FC Augsburg,Borussia Mönchengladbach,True
+72259,2024-10-05T15:30:00,6. Spieltag,Bayer 04 Leverkusen,Holstein Kiel,True
+72263,2024-10-05T15:30:00,6. Spieltag,SV Werder Bremen,SC Freiburg,True
+72265,2024-10-05T15:30:00,6. Spieltag,1. FC Union Berlin,Borussia Dortmund,True
+72266,2024-10-05T15:30:00,6. Spieltag,VfL Bochum,VfL Wolfsburg,True
+72267,2024-10-05T18:30:00,6. Spieltag,FC St. Pauli,1. FSV Mainz 05,True
+72262,2024-10-06T15:30:00,6. Spieltag,1. FC Heidenheim 1846,RB Leipzig,True
+72261,2024-10-06T17:30:00,6. Spieltag,Eintracht Frankfurt,FC Bayern München,True
+72260,2024-10-06T19:30:00,6. Spieltag,VfB Stuttgart,TSG Hoffenheim,True
+72270,2024-10-18T20:30:00,7. Spieltag,Borussia Dortmund,FC St. Pauli,True
+72268,2024-10-19T15:30:00,7. Spieltag,Bayer 04 Leverkusen,Eintracht Frankfurt,True
+72271,2024-10-19T15:30:00,7. Spieltag,TSG Hoffenheim,VfL Bochum,True
+72272,2024-10-19T15:30:00,7. Spieltag,SC Freiburg,FC Augsburg,True
+72274,2024-10-19T15:30:00,7. Spieltag,1. FSV Mainz 05,RB Leipzig,True
+72275,2024-10-19T15:30:00,7. Spieltag,Borussia Mönchengladbach,1. FC Heidenheim 1846,True
+72269,2024-10-19T18:30:00,7. Spieltag,FC Bayern München,VfB Stuttgart,True
+72276,2024-10-20T15:30:00,7. Spieltag,Holstein Kiel,1. FC Union Berlin,True
+72273,2024-10-20T17:30:00,7. Spieltag,VfL Wolfsburg,SV Werder Bremen,True
+72282,2024-10-25T20:30:00,8. Spieltag,1. FSV Mainz 05,Borussia Mönchengladbach,True
+72277,2024-10-26T15:30:00,8. Spieltag,VfB Stuttgart,Holstein Kiel,True
+72278,2024-10-26T15:30:00,8. Spieltag,RB Leipzig,SC Freiburg,True
+72281,2024-10-26T15:30:00,8. Spieltag,FC Augsburg,Borussia Dortmund,True
+72285,2024-10-26T15:30:00,8. Spieltag,FC St. Pauli,VfL Wolfsburg,True
+72280,2024-10-26T18:30:00,8. Spieltag,SV Werder Bremen,Bayer 04 Leverkusen,True
+72284,2024-10-27T15:30:00,8. Spieltag,VfL Bochum,FC Bayern München,True
+72283,2024-10-27T17:30:00,8. Spieltag,1. FC Union Berlin,Eintracht Frankfurt,True
+72279,2024-10-27T19:30:00,8. Spieltag,1. FC Heidenheim 1846,TSG Hoffenheim,True
+72286,2024-11-01T20:30:00,9. Spieltag,Bayer 04 Leverkusen,VfB Stuttgart,True
+72287,2024-11-02T15:30:00,9. Spieltag,FC Bayern München,1. FC Union Berlin,True
+72289,2024-11-02T15:30:00,9. Spieltag,Eintracht Frankfurt,VfL Bochum,True
+72290,2024-11-02T15:30:00,9. Spieltag,TSG Hoffenheim,FC St. Pauli,True
+72292,2024-11-02T15:30:00,9. Spieltag,VfL Wolfsburg,FC Augsburg,True
+72294,2024-11-02T15:30:00,9. Spieltag,Holstein Kiel,1. FC Heidenheim 1846,True
+72288,2024-11-02T18:30:00,9. Spieltag,Borussia Dortmund,RB Leipzig,True
+72291,2024-11-03T15:30:00,9. Spieltag,SC Freiburg,1. FSV Mainz 05,True
+72293,2024-11-03T17:30:00,9. Spieltag,Borussia Mönchengladbach,SV Werder Bremen,True
+72301,2024-11-08T20:30:00,10. Spieltag,1. FC Union Berlin,SC Freiburg,True
+72298,2024-11-09T15:30:00,10. Spieltag,SV Werder Bremen,Holstein Kiel,True
+72300,2024-11-09T15:30:00,10. Spieltag,1. FSV Mainz 05,Borussia Dortmund,True
+72302,2024-11-09T15:30:00,10. Spieltag,VfL Bochum,Bayer 04 Leverkusen,True
+72303,2024-11-09T15:30:00,10. Spieltag,FC St. Pauli,FC Bayern München,True
+72296,2024-11-09T18:30:00,10. Spieltag,RB Leipzig,Borussia Mönchengladbach,True
+72299,2024-11-10T15:30:00,10. Spieltag,FC Augsburg,TSG Hoffenheim,True
+72295,2024-11-10T17:30:00,10. Spieltag,VfB Stuttgart,Eintracht Frankfurt,True
+72297,2024-11-10T19:30:00,10. Spieltag,1. FC Heidenheim 1846,VfL Wolfsburg,True
+72306,2024-11-22T20:30:00,11. Spieltag,FC Bayern München,FC Augsburg,True
+72304,2024-11-23T15:30:00,11. Spieltag,Bayer 04 Leverkusen,1. FC Heidenheim 1846,True
+72305,2024-11-23T15:30:00,11. Spieltag,VfB Stuttgart,VfL Bochum,True
+72307,2024-11-23T15:30:00,11. Spieltag,Borussia Dortmund,SC Freiburg,True
+72309,2024-11-23T15:30:00,11. Spieltag,TSG Hoffenheim,RB Leipzig,True
+72310,2024-11-23T15:30:00,11. Spieltag,VfL Wolfsburg,1. FC Union Berlin,True
+72308,2024-11-23T18:30:00,11. Spieltag,Eintracht Frankfurt,SV Werder Bremen,True
+72312,2024-11-24T15:30:00,11. Spieltag,Holstein Kiel,1. FSV Mainz 05,True
+72311,2024-11-24T17:30:00,11. Spieltag,Borussia Mönchengladbach,FC St. Pauli,True
+72321,2024-11-29T20:30:00,12. Spieltag,FC St. Pauli,Holstein Kiel,True
+72313,2024-11-30T15:30:00,12. Spieltag,RB Leipzig,VfL Wolfsburg,True
+72316,2024-11-30T15:30:00,12. Spieltag,SV Werder Bremen,VfB Stuttgart,True
+72317,2024-11-30T15:30:00,12. Spieltag,SC Freiburg,Borussia Mönchengladbach,True
+72318,2024-11-30T15:30:00,12. Spieltag,FC Augsburg,VfL Bochum,True
+72320,2024-11-30T15:30:00,12. Spieltag,1. FC Union Berlin,Bayer 04 Leverkusen,True
+72314,2024-11-30T18:30:00,12. Spieltag,Borussia Dortmund,FC Bayern München,True
+72319,2024-12-01T15:30:00,12. Spieltag,1. FSV Mainz 05,TSG Hoffenheim,True
+72315,2024-12-01T17:30:00,12. Spieltag,1. FC Heidenheim 1846,Eintracht Frankfurt,True
+72323,2024-12-06T20:30:00,13. Spieltag,VfB Stuttgart,1. FC Union Berlin,True
+72322,2024-12-07T15:30:00,13. Spieltag,Bayer 04 Leverkusen,FC St. Pauli,True
+72324,2024-12-07T15:30:00,13. Spieltag,FC Bayern München,1. FC Heidenheim 1846,True
+72325,2024-12-07T15:30:00,13. Spieltag,Eintracht Frankfurt,FC Augsburg,True
+72329,2024-12-07T15:30:00,13. Spieltag,VfL Bochum,SV Werder Bremen,True
+72330,2024-12-07T15:30:00,13. Spieltag,Holstein Kiel,RB Leipzig,True
+72328,2024-12-07T18:30:00,13. Spieltag,Borussia Mönchengladbach,Borussia Dortmund,True
+72327,2024-12-08T15:30:00,13. Spieltag,VfL Wolfsburg,1. FSV Mainz 05,True
+72326,2024-12-08T17:30:00,13. Spieltag,TSG Hoffenheim,SC Freiburg,True
+72334,2024-12-13T20:30:00,14. Spieltag,SC Freiburg,VfL Wolfsburg,True
+72335,2024-12-14T15:30:00,14. Spieltag,FC Augsburg,Bayer 04 Leverkusen,True
+72336,2024-12-14T15:30:00,14. Spieltag,1. FSV Mainz 05,FC Bayern München,True
+72337,2024-12-14T15:30:00,14. Spieltag,Borussia Mönchengladbach,Holstein Kiel,True
+72338,2024-12-14T15:30:00,14. Spieltag,1. FC Union Berlin,VfL Bochum,True
+72339,2024-12-14T18:30:00,14. Spieltag,FC St. Pauli,SV Werder Bremen,True
+72333,2024-12-15T15:30:00,14. Spieltag,1. FC Heidenheim 1846,VfB Stuttgart,True
+72332,2024-12-15T17:30:00,14. Spieltag,Borussia Dortmund,TSG Hoffenheim,True
+72331,2024-12-15T19:30:00,14. Spieltag,RB Leipzig,Eintracht Frankfurt,True
+72342,2024-12-20T20:30:00,15. Spieltag,FC Bayern München,RB Leipzig,True
+72341,2024-12-21T15:30:00,15. Spieltag,VfB Stuttgart,FC St. Pauli,True
+72343,2024-12-21T15:30:00,15. Spieltag,Eintracht Frankfurt,1. FSV Mainz 05,True
+72344,2024-12-21T15:30:00,15. Spieltag,TSG Hoffenheim,Borussia Mönchengladbach,True
+72345,2024-12-21T15:30:00,15. Spieltag,SV Werder Bremen,1. FC Union Berlin,True
+72348,2024-12-21T15:30:00,15. Spieltag,Holstein Kiel,FC Augsburg,True
+72340,2024-12-21T18:30:00,15. Spieltag,Bayer 04 Leverkusen,SC Freiburg,True
+72347,2024-12-22T15:30:00,15. Spieltag,VfL Bochum,1. FC Heidenheim 1846,True
+72346,2024-12-22T17:30:00,15. Spieltag,VfL Wolfsburg,Borussia Dortmund,True
+72350,2025-01-10T20:30:00,16. Spieltag,Borussia Dortmund,Bayer 04 Leverkusen,True
+72351,2025-01-11T15:30:00,16. Spieltag,TSG Hoffenheim,VfL Wolfsburg,True
+72352,2025-01-11T15:30:00,16. Spieltag,1. FC Heidenheim 1846,1. FC Union Berlin,True
+72353,2025-01-11T15:30:00,16. Spieltag,SC Freiburg,Holstein Kiel,True
+72355,2025-01-11T15:30:00,16. Spieltag,1. FSV Mainz 05,VfL Bochum,True
+72357,2025-01-11T15:30:00,16. Spieltag,FC St. Pauli,Eintracht Frankfurt,True
+72356,2025-01-11T18:30:00,16. Spieltag,Borussia Mönchengladbach,FC Bayern München,True
+72349,2025-01-12T15:30:00,16. Spieltag,RB Leipzig,SV Werder Bremen,True
+72354,2025-01-12T17:30:00,16. Spieltag,FC Augsburg,VfB Stuttgart,True
+72366,2025-01-14T18:30:00,17. Spieltag,Holstein Kiel,Borussia Dortmund,True
+72358,2025-01-14T20:30:00,17. Spieltag,Bayer 04 Leverkusen,1. FSV Mainz 05,True
+72361,2025-01-14T20:30:00,17. Spieltag,Eintracht Frankfurt,SC Freiburg,True
+72363,2025-01-14T20:30:00,17. Spieltag,VfL Wolfsburg,Borussia Mönchengladbach,True
+72365,2025-01-15T18:30:00,17. Spieltag,VfL Bochum,FC St. Pauli,True
+72359,2025-01-15T20:30:00,17. Spieltag,VfB Stuttgart,RB Leipzig,True
+72360,2025-01-15T20:30:00,17. Spieltag,FC Bayern München,TSG Hoffenheim,True
+72362,2025-01-15T20:30:00,17. Spieltag,SV Werder Bremen,1. FC Heidenheim 1846,True
+72364,2025-01-15T20:30:00,17. Spieltag,1. FC Union Berlin,FC Augsburg,True
+72370,2025-01-17T20:30:00,18. Spieltag,Eintracht Frankfurt,Borussia Dortmund,True
+72368,2025-01-18T15:30:00,18. Spieltag,VfB Stuttgart,SC Freiburg,True
+72369,2025-01-18T15:30:00,18. Spieltag,FC Bayern München,VfL Wolfsburg,True
+72371,2025-01-18T15:30:00,18. Spieltag,1. FC Heidenheim 1846,FC St. Pauli,True
+72374,2025-01-18T15:30:00,18. Spieltag,VfL Bochum,RB Leipzig,True
+72375,2025-01-18T15:30:00,18. Spieltag,Holstein Kiel,TSG Hoffenheim,True
+72367,2025-01-18T18:30:00,18. Spieltag,Bayer 04 Leverkusen,Borussia Mönchengladbach,True
+72373,2025-01-19T15:30:00,18. Spieltag,1. FC Union Berlin,1. FSV Mainz 05,True
+72372,2025-01-19T17:30:00,18. Spieltag,SV Werder Bremen,FC Augsburg,True
+72381,2025-01-24T20:30:00,19. Spieltag,VfL Wolfsburg,Holstein Kiel,True
+72376,2025-01-25T15:30:00,19. Spieltag,RB Leipzig,Bayer 04 Leverkusen,True
+72377,2025-01-25T15:30:00,19. Spieltag,Borussia Dortmund,SV Werder Bremen,True
+72379,2025-01-25T15:30:00,19. Spieltag,SC Freiburg,FC Bayern München,True
+72380,2025-01-25T15:30:00,19. Spieltag,FC Augsburg,1. FC Heidenheim 1846,True
+72382,2025-01-25T15:30:00,19. Spieltag,1. FSV Mainz 05,VfB Stuttgart,True
+72383,2025-01-25T18:30:00,19. Spieltag,Borussia Mönchengladbach,VfL Bochum,True
+72378,2025-01-26T15:30:00,19. Spieltag,TSG Hoffenheim,Eintracht Frankfurt,True
+72384,2025-01-26T17:30:00,19. Spieltag,FC St. Pauli,1. FC Union Berlin,True
+72390,2025-01-31T20:30:00,20. Spieltag,SV Werder Bremen,1. FSV Mainz 05,True
+72386,2025-02-01T15:30:00,20. Spieltag,VfB Stuttgart,Borussia Mönchengladbach,True
+72387,2025-02-01T15:30:00,20. Spieltag,FC Bayern München,Holstein Kiel,True
+72389,2025-02-01T15:30:00,20. Spieltag,1. FC Heidenheim 1846,Borussia Dortmund,True
+72392,2025-02-01T15:30:00,20. Spieltag,VfL Bochum,SC Freiburg,True
+72393,2025-02-01T15:30:00,20. Spieltag,FC St. Pauli,FC Augsburg,True
+72391,2025-02-01T18:30:00,20. Spieltag,1. FC Union Berlin,RB Leipzig,True
+72388,2025-02-02T15:30:00,20. Spieltag,Eintracht Frankfurt,VfL Wolfsburg,True
+72385,2025-02-02T17:30:00,20. Spieltag,Bayer 04 Leverkusen,TSG Hoffenheim,True
+72394,2025-02-07T20:30:00,21. Spieltag,FC Bayern München,SV Werder Bremen,True
+72396,2025-02-08T15:30:00,21. Spieltag,Borussia Dortmund,VfB Stuttgart,True
+72397,2025-02-08T15:30:00,21. Spieltag,TSG Hoffenheim,1. FC Union Berlin,True
+72398,2025-02-08T15:30:00,21. Spieltag,SC Freiburg,1. FC Heidenheim 1846,True
+72399,2025-02-08T15:30:00,21. Spieltag,VfL Wolfsburg,Bayer 04 Leverkusen,True
+72400,2025-02-08T15:30:00,21. Spieltag,1. FSV Mainz 05,FC Augsburg,True
+72401,2025-02-08T18:30:00,21. Spieltag,Borussia Mönchengladbach,Eintracht Frankfurt,True
+72402,2025-02-09T15:30:00,21. Spieltag,Holstein Kiel,VfL Bochum,True
+72395,2025-02-09T17:30:00,21. Spieltag,RB Leipzig,FC St. Pauli,True
+72408,2025-02-14T20:30:00,22. Spieltag,FC Augsburg,RB Leipzig,True
+72404,2025-02-15T15:30:00,22. Spieltag,VfB Stuttgart,VfL Wolfsburg,True
+72409,2025-02-15T15:30:00,22. Spieltag,1. FC Union Berlin,Borussia Mönchengladbach,True
+72410,2025-02-15T15:30:00,22. Spieltag,VfL Bochum,Borussia Dortmund,True
+72411,2025-02-15T15:30:00,22. Spieltag,FC St. Pauli,SC Freiburg,True
+72403,2025-02-15T18:30:00,22. Spieltag,Bayer 04 Leverkusen,FC Bayern München,True
+72407,2025-02-16T15:30:00,22. Spieltag,SV Werder Bremen,TSG Hoffenheim,True
+72405,2025-02-16T17:30:00,22. Spieltag,Eintracht Frankfurt,Holstein Kiel,True
+72406,2025-02-16T19:30:00,22. Spieltag,1. FC Heidenheim 1846,1. FSV Mainz 05,True
+72416,2025-02-21T20:30:00,23. Spieltag,SC Freiburg,SV Werder Bremen,True
+72417,2025-02-22T15:30:00,23. Spieltag,VfL Wolfsburg,VfL Bochum,True
+72418,2025-02-22T15:30:00,23. Spieltag,1. FSV Mainz 05,FC St. Pauli,True
+72419,2025-02-22T15:30:00,23. Spieltag,Borussia Mönchengladbach,FC Augsburg,True
+72420,2025-02-22T15:30:00,23. Spieltag,Holstein Kiel,Bayer 04 Leverkusen,True
+72414,2025-02-22T18:30:00,23. Spieltag,Borussia Dortmund,1. FC Union Berlin,True
+72413,2025-02-23T15:30:00,23. Spieltag,RB Leipzig,1. FC Heidenheim 1846,True
+72412,2025-02-23T17:30:00,23. Spieltag,FC Bayern München,Eintracht Frankfurt,True
+72415,2025-02-23T19:30:00,23. Spieltag,TSG Hoffenheim,VfB Stuttgart,True
+72421,2025-02-28T20:30:00,24. Spieltag,VfB Stuttgart,FC Bayern München,True
+72422,2025-03-01T15:30:00,24. Spieltag,RB Leipzig,1. FSV Mainz 05,True
+72424,2025-03-01T15:30:00,24. Spieltag,1. FC Heidenheim 1846,Borussia Mönchengladbach,True
+72425,2025-03-01T15:30:00,24. Spieltag,SV Werder Bremen,VfL Wolfsburg,True
+72428,2025-03-01T15:30:00,24. Spieltag,VfL Bochum,TSG Hoffenheim,True
+72429,2025-03-01T15:30:00,24. Spieltag,FC St. Pauli,Borussia Dortmund,True
+72423,2025-03-01T18:30:00,24. Spieltag,Eintracht Frankfurt,Bayer 04 Leverkusen,True
+72427,2025-03-02T15:30:00,24. Spieltag,1. FC Union Berlin,Holstein Kiel,True
+72426,2025-03-02T17:30:00,24. Spieltag,FC Augsburg,SC Freiburg,True
+72437,2025-03-07T20:30:00,25. Spieltag,Borussia Mönchengladbach,1. FSV Mainz 05,True
+72430,2025-03-08T15:30:00,25. Spieltag,Bayer 04 Leverkusen,SV Werder Bremen,True
+72431,2025-03-08T15:30:00,25. Spieltag,FC Bayern München,VfL Bochum,True
+72432,2025-03-08T15:30:00,25. Spieltag,Borussia Dortmund,FC Augsburg,True
+72436,2025-03-08T15:30:00,25. Spieltag,VfL Wolfsburg,FC St. Pauli,True
+72438,2025-03-08T15:30:00,25. Spieltag,Holstein Kiel,VfB Stuttgart,True
+72435,2025-03-08T18:30:00,25. Spieltag,SC Freiburg,RB Leipzig,True
+72433,2025-03-09T15:30:00,25. Spieltag,Eintracht Frankfurt,1. FC Union Berlin,True
+72434,2025-03-09T17:30:00,25. Spieltag,TSG Hoffenheim,1. FC Heidenheim 1846,True
+72447,2025-03-14T20:30:00,26. Spieltag,FC St. Pauli,TSG Hoffenheim,True
+72442,2025-03-15T15:30:00,26. Spieltag,SV Werder Bremen,Borussia Mönchengladbach,True
+72443,2025-03-15T15:30:00,26. Spieltag,FC Augsburg,VfL Wolfsburg,True
+72444,2025-03-15T15:30:00,26. Spieltag,1. FSV Mainz 05,SC Freiburg,True
+72445,2025-03-15T15:30:00,26. Spieltag,1. FC Union Berlin,FC Bayern München,True
+72440,2025-03-15T18:30:00,26. Spieltag,RB Leipzig,Borussia Dortmund,True
+72446,2025-03-16T15:30:00,26. Spieltag,VfL Bochum,Eintracht Frankfurt,True
+72441,2025-03-16T17:30:00,26. Spieltag,1. FC Heidenheim 1846,Holstein Kiel,True
+72439,2025-03-16T19:30:00,26. Spieltag,VfB Stuttgart,Bayer 04 Leverkusen,True
+72448,2025-03-28T20:30:00,27. Spieltag,Bayer 04 Leverkusen,VfL Bochum,True
+72449,2025-03-29T15:30:00,27. Spieltag,FC Bayern München,FC St. Pauli,True
+72452,2025-03-29T15:30:00,27. Spieltag,TSG Hoffenheim,FC Augsburg,True
+72454,2025-03-29T15:30:00,27. Spieltag,VfL Wolfsburg,1. FC Heidenheim 1846,True
+72455,2025-03-29T15:30:00,27. Spieltag,Borussia Mönchengladbach,RB Leipzig,True
+72456,2025-03-29T15:30:00,27. Spieltag,Holstein Kiel,SV Werder Bremen,True
+72451,2025-03-29T18:30:00,27. Spieltag,Eintracht Frankfurt,VfB Stuttgart,True
+72453,2025-03-30T15:30:00,27. Spieltag,SC Freiburg,1. FC Union Berlin,True
+72450,2025-03-30T17:30:00,27. Spieltag,Borussia Dortmund,1. FSV Mainz 05,True
+72461,2025-04-04T20:30:00,28. Spieltag,FC Augsburg,FC Bayern München,True
+72457,2025-04-05T15:30:00,28. Spieltag,RB Leipzig,TSG Hoffenheim,True
+72458,2025-04-05T15:30:00,28. Spieltag,1. FC Heidenheim 1846,Bayer 04 Leverkusen,True
+72460,2025-04-05T15:30:00,28. Spieltag,SC Freiburg,Borussia Dortmund,True
+72462,2025-04-05T15:30:00,28. Spieltag,1. FSV Mainz 05,Holstein Kiel,True
+72464,2025-04-05T15:30:00,28. Spieltag,VfL Bochum,VfB Stuttgart,True
+72459,2025-04-05T18:30:00,28. Spieltag,SV Werder Bremen,Eintracht Frankfurt,True
+72465,2025-04-06T15:30:00,28. Spieltag,FC St. Pauli,Borussia Mönchengladbach,True
+72463,2025-04-06T17:30:00,28. Spieltag,1. FC Union Berlin,VfL Wolfsburg,True
+72471,2025-04-11T20:30:00,29. Spieltag,VfL Wolfsburg,RB Leipzig,True
+72466,2025-04-12T15:30:00,29. Spieltag,Bayer 04 Leverkusen,1. FC Union Berlin,True
+72470,2025-04-12T15:30:00,29. Spieltag,TSG Hoffenheim,1. FSV Mainz 05,True
+72472,2025-04-12T15:30:00,29. Spieltag,Borussia Mönchengladbach,SC Freiburg,True
+72473,2025-04-12T15:30:00,29. Spieltag,VfL Bochum,FC Augsburg,True
+72474,2025-04-12T15:30:00,29. Spieltag,Holstein Kiel,FC St. Pauli,True
+72468,2025-04-12T18:30:00,29. Spieltag,FC Bayern München,Borussia Dortmund,True
+72467,2025-04-13T15:30:00,29. Spieltag,VfB Stuttgart,SV Werder Bremen,True
+72469,2025-04-13T17:30:00,29. Spieltag,Eintracht Frankfurt,1. FC Heidenheim 1846,True
+72475,2025-04-19T15:30:00,30. Spieltag,RB Leipzig,Holstein Kiel,True
+72477,2025-04-19T15:30:00,30. Spieltag,1. FC Heidenheim 1846,FC Bayern München,True
+72478,2025-04-19T15:30:00,30. Spieltag,SV Werder Bremen,VfL Bochum,True
+72479,2025-04-19T15:30:00,30. Spieltag,SC Freiburg,TSG Hoffenheim,True
+72481,2025-04-19T15:30:00,30. Spieltag,1. FSV Mainz 05,VfL Wolfsburg,True
+72482,2025-04-19T18:30:00,30. Spieltag,1. FC Union Berlin,VfB Stuttgart,True
+72480,2025-04-20T15:30:00,30. Spieltag,FC Augsburg,Eintracht Frankfurt,True
+72476,2025-04-20T17:30:00,30. Spieltag,Borussia Dortmund,Borussia Mönchengladbach,True
+72483,2025-04-20T19:30:00,30. Spieltag,FC St. Pauli,Bayer 04 Leverkusen,True
+72485,2025-04-25T20:30:00,31. Spieltag,VfB Stuttgart,1. FC Heidenheim 1846,True
+72484,2025-04-26T15:30:00,31. Spieltag,Bayer 04 Leverkusen,FC Augsburg,True
+72486,2025-04-26T15:30:00,31. Spieltag,FC Bayern München,1. FSV Mainz 05,True
+72488,2025-04-26T15:30:00,31. Spieltag,TSG Hoffenheim,Borussia Dortmund,True
+72490,2025-04-26T15:30:00,31. Spieltag,VfL Wolfsburg,SC Freiburg,True
+72492,2025-04-26T15:30:00,31. Spieltag,Holstein Kiel,Borussia Mönchengladbach,True
+72487,2025-04-26T18:30:00,31. Spieltag,Eintracht Frankfurt,RB Leipzig,True
+72491,2025-04-27T15:30:00,31. Spieltag,VfL Bochum,1. FC Union Berlin,True
+72489,2025-04-27T17:30:00,31. Spieltag,SV Werder Bremen,FC St. Pauli,True
+72495,2025-05-02T20:30:00,32. Spieltag,1. FC Heidenheim 1846,VfL Bochum,True
+72493,2025-05-03T15:30:00,32. Spieltag,RB Leipzig,FC Bayern München,True
+72499,2025-05-03T15:30:00,32. Spieltag,Borussia Mönchengladbach,TSG Hoffenheim,True
+72500,2025-05-03T15:30:00,32. Spieltag,1. FC Union Berlin,SV Werder Bremen,True
+72501,2025-05-03T15:30:00,32. Spieltag,FC St. Pauli,VfB Stuttgart,True
+72494,2025-05-03T18:30:00,32. Spieltag,Borussia Dortmund,VfL Wolfsburg,True
+72497,2025-05-04T15:30:00,32. Spieltag,FC Augsburg,Holstein Kiel,True
+72496,2025-05-04T17:30:00,32. Spieltag,SC Freiburg,Bayer 04 Leverkusen,True
+72498,2025-05-04T19:30:00,32. Spieltag,1. FSV Mainz 05,Eintracht Frankfurt,True
+72507,2025-05-09T20:30:00,33. Spieltag,VfL Wolfsburg,TSG Hoffenheim,True
+72506,2025-05-10T15:30:00,33. Spieltag,SV Werder Bremen,RB Leipzig,True
+72508,2025-05-10T15:30:00,33. Spieltag,1. FC Union Berlin,1. FC Heidenheim 1846,True
+72509,2025-05-10T15:30:00,33. Spieltag,VfL Bochum,1. FSV Mainz 05,True
+72510,2025-05-10T15:30:00,33. Spieltag,Holstein Kiel,SC Freiburg,True
+72504,2025-05-10T18:30:00,33. Spieltag,FC Bayern München,Borussia Mönchengladbach,True
+72502,2025-05-11T15:30:00,33. Spieltag,Bayer 04 Leverkusen,Borussia Dortmund,True
+72505,2025-05-11T17:30:00,33. Spieltag,Eintracht Frankfurt,FC St. Pauli,True
+72503,2025-05-11T19:30:00,33. Spieltag,VfB Stuttgart,FC Augsburg,True
+72511,2025-05-17T15:30:00,34. Spieltag,RB Leipzig,VfB Stuttgart,True
+72512,2025-05-17T15:30:00,34. Spieltag,Borussia Dortmund,Holstein Kiel,True
+72513,2025-05-17T15:30:00,34. Spieltag,TSG Hoffenheim,FC Bayern München,True
+72514,2025-05-17T15:30:00,34. Spieltag,1. FC Heidenheim 1846,SV Werder Bremen,True
+72515,2025-05-17T15:30:00,34. Spieltag,SC Freiburg,Eintracht Frankfurt,True
+72516,2025-05-17T15:30:00,34. Spieltag,FC Augsburg,1. FC Union Berlin,True
+72517,2025-05-17T15:30:00,34. Spieltag,1. FSV Mainz 05,Bayer 04 Leverkusen,True
+72518,2025-05-17T15:30:00,34. Spieltag,Borussia Mönchengladbach,VfL Wolfsburg,True
+72519,2025-05-17T15:30:00,34. Spieltag,FC St. Pauli,VfL Bochum,True

@@ -73,3 +73,14 @@ images/players/*
 !/reports/data_quality/goal_event_api_recovery_summary.txt
 !/reports/data_quality/goal_event_audit_summary.txt
 /reports/data_quality/*.zip
+
+# Notebook-generated report outputs
+!reports/charts/
+!reports/charts/**
+!reports/tables/
+!reports/tables/**
+!reports/insights/
+!reports/insights/**
+!reports/data_quality/
+!reports/data_quality/**
+reports/data_quality/*.zip

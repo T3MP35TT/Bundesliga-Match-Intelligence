@@ -1,0 +1,12 @@
+{
+  "generated_at_utc": "2026-12-24T17:05:14.426192+00:00",
+  "database": "capstone",
+  "match_records": 10098,
+  "finished_matches": 9910,
+  "scored_matches": 9910,
+  "league_seasons": 33,
+  "distinct_clubs": 55,
+  "goal_event_rows": 28404,
+  "sql_queries_succeeded": 20,
+  "sql_queries_with_warnings": 0
+}

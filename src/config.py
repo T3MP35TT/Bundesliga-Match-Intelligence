@@ -8,7 +8,7 @@ from sqlalchemy.engine import URL
 
 ROOT = Path(__file__).resolve().parents[1]
 # Local development keeps using the project-local .env file. It is never committed.
-load_dotenv(ROOT / ".env", override=True)
+load_dotenv(ROOT / ".env", override=False)
 
 
 def get_setting(name: str, default: str | None = None) -> str | None:

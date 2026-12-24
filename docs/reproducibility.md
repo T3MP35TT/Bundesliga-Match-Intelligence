@@ -68,23 +68,29 @@ Open [http://localhost:8501](http://localhost:8501).
 
 ## 5. Option B — rebuild from preserved raw JSON
 
-Use this path when the raw archive is present under `data/raw/` and you want to demonstrate that the historical warehouse can be rebuilt without network access.
+Use this path to rebuild the historical warehouse from the raw provider responses included in the repository, without making network requests to OpenLigaDB. The `cloud-deploy` branch contains the full raw-data set under `data/raw/`:
 
-Audit the raw files:
+- 32 match-response JSON files: `bl1_2010.json` through `bl1_2025.json` and `bl2_2010.json` through `bl2_2025.json`.
+- 32 official-table JSON snapshots, one for each league-season combination.
+- `collection_manifest.json`, which records the raw-data collection inventory.
+
+A normal clone of `cloud-deploy` includes these files. No separate raw-data ZIP, release download or restore command is needed.
+
+First, audit the checked-out files:
 
 ```powershell
 python scripts/audit_raw_data.py
 ```
 
-Run the deterministic offline build:
+Then run the deterministic offline build:
 
 ```powershell
 python -m src.pipeline --mode full --from-raw --simulations 10000 --seed 42
 ```
 
-`--from-raw` uses the saved JSON and does not call OpenLigaDB. The run loads the 32 historical league-season combinations, performs the quality checks, fits/evaluates Elo, creates the configured 10,000-run latest-season simulation snapshots and refreshes analytical marts.
+`--from-raw` reads the saved JSON and does not call OpenLigaDB. The run processes the 32 historical league-season combinations, performs quality checks, fits/evaluates Elo, creates the configured 10,000-run latest-season simulation snapshots and refreshes analytical marts.
 
-If a Git-only clone does not contain the raw archive, obtain the separately distributed raw-data release asset and restore it using the project's raw-data restore utility. Then rerun `python scripts/audit_raw_data.py` before starting the pipeline. The raw provider JSON is not guaranteed to be present in every source-only Git clone.
+If `data/raw/` is unexpectedly empty or incomplete after cloning, stop and check that the repository was cloned from the `cloud-deploy` branch and that Git checkout completed successfully. Do not switch to API-backed extraction merely to compensate for a missing local checkout.
 
 ## 6. Other pipeline modes
 
@@ -128,6 +134,7 @@ python -m pytest -v
 ```
 
 See [Testing and validation](testing_and_validation.md) for the purpose of each check and the recorded Windows results.
+The completed fresh-clone walkthrough and retained acceptance evidence are summarised in [Clean-clone verification](clean_clone_verification.md).
 
 ## 9. Safe database handling
 

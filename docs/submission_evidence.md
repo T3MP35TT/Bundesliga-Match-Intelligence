@@ -44,7 +44,11 @@ Keep the following generated outputs when available:
 - `reports/submission_evidence/official_table_exceptions.csv`
 - `reports/submission_evidence/model_evaluation.csv`
 
-## 5. Final handoff checks
+## 5. Clean-clone verification record
+
+The project owner confirmed that a clean clone of the `cloud-deploy` branch was set up, connected to the local PostgreSQL service, and exercised through the Streamlit application. The documented workflow, commands, retained evidence paths and scope notes are consolidated in [Clean-clone verification](clean_clone_verification.md).
+
+## 6. Final handoff checks
 
 - [ ] The root README links to all maintained guides.
 - [ ] `docs/` contains only the consolidated guides and `docs/evidence/` assets.

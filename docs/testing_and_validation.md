@@ -59,20 +59,24 @@ The latest supplied validation report records:
 
 Performance figures depend on hardware, PostgreSQL version, data size and cache state. They are measurements from the recorded environment, not guaranteed results on another system.
 
-## 5. Historical test-count note
+## 5. Latest post-cleanup Windows test run — 25 December 2026
+
+After the final script cleanup, the project owner ran `python -m pytest -v` from `D:\Bundesliga_Match_Intelligence` using Windows, Python 3.11.9 and pytest 9.2.0. The recorded result was **50 passed, 0 failed** in 3.00 seconds. This is the latest reported test-suite result and supersedes the earlier project-level count for the current handoff. The clean-clone application walkthrough is recorded separately in [Clean-clone verification](clean_clone_verification.md).
+
+## 6. Historical test-count note
 
 An earlier Windows run on 21 December 2026 recorded 392 passed tests, including a live PostgreSQL integration test. A later project-level validation report on 23 December recorded 32 passed tests. These reports were produced under different test-collection/configuration states; do not add the counts together or present them as one run. For the current handoff, use the later 23 December acceptance record and reproduce it with the commands above.
 
 The project testing structure also separates concise project-level tests from detailed regression tests. Review `pyproject.toml` and the test configuration before comparing counts across branches or historical runs.
 
-## 6. Interpreting warnings
+## 7. Interpreting warnings
 
 - A source-data WARN can be non-blocking and should remain documented.
 - An ERROR-severity rule that has `passed=true` and `failed_rows=0` is a successful check.
 - Streamlit AppTest can print `ScriptRunContext` or deprecation warnings when rendered outside a live browser; judge the validator by its exit code and structured PASS result.
 - A green test suite does not prove upstream API event completeness. Review [Data quality and limitations](data_quality_and_limitations.md) separately.
 
-## 7. Evidence outputs
+## 8. Evidence outputs
 
 Retain the machine-generated outputs where present:
 

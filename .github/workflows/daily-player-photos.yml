@@ -1,9 +1,6 @@
 name: Daily current Bundesliga player photos
 
 on:
-  push:
-    branches:
-      - cloud-deploy
   schedule:
     # Daily at 02:15 UTC (07:45 India time).
     - cron: "15 2 * * *"
@@ -18,9 +15,9 @@ concurrency:
 
 jobs:
   sync-current-players:
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
     env:
       APP_MODE: local
       API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
@@ -28,18 +25,27 @@ jobs:
       API_FOOTBALL_IMAGES_PER_DAY: "100"
       API_FOOTBALL_DAILY_API_BUDGET: "80"
       API_FOOTBALL_MIN_REQUEST_INTERVAL_SECONDS: "6.2"
+
       NEON_STORAGE_WRITE_ENDPOINT: ${{ secrets.NEON_STORAGE_ENDPOINT }}
       NEON_STORAGE_WRITE_REGION: ${{ secrets.NEON_STORAGE_REGION }}
       NEON_STORAGE_BUCKET: ${{ secrets.NEON_STORAGE_BUCKET }}
       NEON_STORAGE_WRITE_ACCESS_KEY_ID: ${{ secrets.NEON_STORAGE_WRITE_ACCESS_KEY_ID }}
       NEON_STORAGE_WRITE_SECRET_ACCESS_KEY: ${{ secrets.NEON_STORAGE_WRITE_SECRET_ACCESS_KEY }}
       NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+
       OPENLIGADB_BASE_URL: https://api.openligadb.de
       OPENLIGADB_USER_AGENT: BundesligaMatchIntelligence/1.0
 
     steps:
       - name: Check out cloud deployment branch
         uses: actions/checkout@v4
+        with:
+          ref: cloud-deploy
+
+      - name: Verify checked-out revision
+        run: |
+          git log -1 --oneline
+          git branch --show-current
 
       - name: Set up Python
         uses: actions/setup-python@v5
